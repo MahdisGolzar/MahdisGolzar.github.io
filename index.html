@@ -1,13 +1,14 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mahdis Golzar Kashani — Composer & Pianist</title>
-<meta name="description" content="Mahdis Golzar Kashani is an Iranian composer and pianist based in London, whose work draws on classical Persian poetry and texts, and traditional Persian visual art, fused with the language and technique of Western contemporary classical music.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..600;1,400..500&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mahdis Golzar Kashani — Composer &amp; Pianist</title>
+<meta content="Mahdis Golzar Kashani is an Iranian composer and pianist based in London, whose work draws on classical Persian poetry and texts, and traditional Persian visual art, fused with the language and technique of Western contemporary classical music." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..600;1,400..500&amp;family=Work+Sans:wght@300;400;500;600&amp;family=Vazirmatn:wght@300;400;500;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <style>
   :root{
     --ink:#0e0d0c;
@@ -20,8 +21,8 @@
     --line-soft:#1d1b19;
     --muted:#8a8378;
     --muted-2:#5e5852;
-    --display: 'Cormorant', serif;
-    --body: 'Work Sans', sans-serif;
+    --display: 'Cormorant', 'Noto Naskh Arabic', serif;
+    --body: 'Work Sans', 'Vazirmatn', sans-serif;
   }
 
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -101,6 +102,8 @@
   nav.links{
     display:flex;
     gap:30px;
+    margin-inline-start:auto;
+    margin-inline-end:32px;
   }
 
   nav.links a{
@@ -114,30 +117,74 @@
 
   nav.links a:hover{color:var(--gold);}
 
+  .nav-right{
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+
+  .lang-btn{
+    background:none;
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-family:'Work Sans',sans-serif;
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:0.14em;
+    line-height:1;
+    padding:6px 10px 6px 11px;
+    cursor:pointer;
+    transition:color .25s, border-color .25s;
+  }
+
+  .lang-btn:hover{color:var(--gold);border-color:var(--gold-dim);}
+
   .nav-toggle{
     display:none;
     background:none;
     border:none;
     color:var(--paper);
     font-size:22px;
+    line-height:1;
+    padding:0;
     cursor:pointer;
     text-shadow:0 1px 4px rgba(0,0,0,0.5);
   }
 
   @media (max-width:760px){
+    .nav-inner{padding:16px 22px;}
     nav.links{
-      position:fixed;
-      top:60px;left:0;right:0;
+      /* menu hangs from the bottom edge of the header and is fully hidden when closed,
+         so it can never sit on top of the name / menu button */
+      position:absolute;
+      top:100%;left:0;right:0;
+      margin:0;
       flex-direction:column;
       background:var(--ink-2);
-      padding:18px 32px 26px;
+      padding:18px 22px 26px;
       gap:18px;
       border-bottom:1px solid var(--line-soft);
-      transform:translateY(-110%);
-      transition:transform .3s ease;
+      visibility:hidden;
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(-8px);
+      transition:opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
     }
-    nav.links.open{transform:translateY(0);}
+    nav.links.open{
+      visibility:visible;
+      opacity:1;
+      pointer-events:auto;
+      transform:none;
+      transition:opacity .25s ease, transform .25s ease, visibility 0s;
+    }
     .nav-toggle{display:block;}
+    .nav-right{gap:14px;}
+  }
+
+  @media (max-width:380px){
+    .nav-inner{padding:16px 16px;}
+    .nav-name{font-size:11.5px;letter-spacing:0.1em;}
+    .nav-right{gap:10px;}
   }
 
   /* ===== Hero ===== */
@@ -342,7 +389,7 @@
   .award-row .loc{
     color:var(--muted-2);
     font-size:12.5px;
-    text-align:right;
+    text-align:end;
     white-space:nowrap;
   }
 
@@ -374,7 +421,7 @@
     .about-photo{position:static;max-width:320px;margin:0 auto;}
     .gallery-strip{grid-template-columns:repeat(3,1fr);}
     .award-row{grid-template-columns:44px 1fr;}
-    .award-row .loc{grid-column:2;text-align:left;}
+    .award-row .loc{grid-column:2;text-align:start;}
   }
 
   @media (max-width:480px){
@@ -417,7 +464,7 @@
   }
 
   .work-row:hover{
-    padding-left:8px;
+    padding-inline-start:8px;
   }
 
   .work-item:has(.work-row:hover){
@@ -762,13 +809,6 @@
     gap:64px;
   }
 
-  .contact-info p{
-    color:var(--muted);
-    font-size:15px;
-    margin-bottom:28px;
-    max-width:380px;
-  }
-
   .contact-detail{
     margin-bottom:18px;
   }
@@ -898,1065 +938,777 @@
     color:var(--muted-2);
   }
 
-  footer .admin-link{
-    color:var(--muted-2);
-    opacity:.5;
-    font-size:11px;
-    margin-top:10px;
-    display:inline-block;
-  }
-
-  footer .admin-link:hover{opacity:1;color:var(--gold);}
-
-  /* ===== Admin Panel (shared modal styles) ===== */
-  .admin-overlay{
-    position:fixed;inset:0;
-    background:rgba(0,0,0,0.7);
-    z-index:1000;
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:24px;
-  }
-
-  .admin-overlay.show{display:flex;}
-
-  .admin-box{
-    background:var(--ink-2);
-    border:1px solid var(--line);
-    max-width:480px;
-    width:100%;
-    padding:36px;
-  }
-
-  .admin-box h3{
-    font-size:20px;
-    margin-bottom:20px;
-    color:var(--paper);
-  }
-
-  .admin-box input{
-    width:100%;
-    background:transparent;
-    border:1px solid var(--line);
-    color:var(--paper);
-    padding:12px;
-    font-family:var(--body);
-    margin-bottom:14px;
-  }
-
-  .admin-box .err{
-    color:var(--rose);
-    font-size:13px;
-    margin-bottom:10px;
-    display:none;
-  }
-
-  .admin-panel{
-    position:fixed;inset:0;
-    background:var(--ink);
-    z-index:999;
-    display:none;
-    overflow-y:auto;
-    padding:40px 24px 100px;
-  }
-
-  .admin-panel.show{display:block;}
-
-  .admin-panel-inner{
-    max-width:760px;
-    margin:0 auto;
-  }
-
-  .admin-panel h2{
-    font-size:26px;
-    margin-bottom:30px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-  }
-
-  .admin-panel h2 button{
-    background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;
-  }
-
-  .admin-tabs{
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-    margin-bottom:30px;
-    border-bottom:1px solid var(--line);
-    padding-bottom:16px;
-  }
-
-  .admin-tab-btn{
-    background:none;
-    border:1px solid var(--line);
-    color:var(--muted);
-    padding:8px 16px;
-    font-size:12.5px;
-    cursor:pointer;
-    letter-spacing:0.04em;
-  }
-
-  .admin-tab-btn.active{
-    border-color:var(--gold);
-    color:var(--gold);
-  }
-
-  .admin-tab-content{display:none;}
-  .admin-tab-content.active{display:block;}
-
-  .admin-tab-content label{
-    display:block;
-    font-size:11px;
-    letter-spacing:0.1em;
-    text-transform:uppercase;
-    color:var(--muted-2);
-    margin:16px 0 6px;
-  }
-
-  .admin-tab-content input, .admin-tab-content textarea{
-    width:100%;
-    background:var(--ink);
-    border:1px solid var(--line);
-    color:var(--paper);
-    padding:10px;
-    font-family:var(--body);
-    font-size:14px;
-  }
-
-  .admin-tab-content textarea{min-height:120px;resize:vertical;}
-
-  .admin-save-btn{
-    margin-top:20px;
-    background:var(--gold);
-    color:var(--ink);
-    border:none;
-    padding:12px 24px;
-    font-size:13px;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    cursor:pointer;
-  }
-
-  .admin-save-msg{
-    color:var(--gold);
-    font-size:13px;
-    margin-left:14px;
-  }
-
-  .admin-item-card{
-    border:1px solid var(--line);
-    padding:16px;
-    margin-bottom:14px;
-    position:relative;
-  }
-
-  .admin-item-card .del-btn{
-    position:absolute;
-    top:10px;right:10px;
-    background:none;
-    border:none;
-    color:var(--rose);
-    cursor:pointer;
-    font-size:13px;
-  }
-
-  .admin-help{
-    font-size:12.5px;
-    color:var(--muted);
-    line-height:1.7;
-    background:var(--ink);
-    border:1px solid var(--line);
-    padding:16px;
-    margin-bottom:20px;
-  }
-
-  .admin-help b{color:var(--gold);}
-
-  .img-manage-row{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    border:1px solid var(--line);
-    padding:12px;
-    margin-bottom:10px;
-  }
-
-  .img-manage-row img{
-    width:56px;height:56px;object-fit:cover;flex-shrink:0;
-  }
-
-  .img-manage-row .info{flex:1;font-size:13px;color:var(--muted);}
-
-  .img-manage-row button{
-    background:none;
-    border:1px solid var(--gold-dim);
-    color:var(--gold);
-    padding:6px 12px;
-    font-size:11.5px;
-    cursor:pointer;
-    white-space:nowrap;
+  /* ===== Persian (RTL) ===== */
+  html[lang="fa"] body{line-height:1.9;}
+  html[lang="fa"] *:not(.lang-btn){letter-spacing:0 !important;text-transform:none !important;}
+  html[lang="fa"] em,
+  html[lang="fa"] .t-body .piece,
+  html[lang="fa"] .work-statement,
+  html[lang="fa"] .award-row .what em{font-style:normal !important;}
+  html[lang="fa"] .hero{direction:ltr;}
+  html[lang="fa"] .hero-title{font-size:15px;}
+  html[lang="fa"] .nav-name{font-size:15px;}
+  html[lang="fa"] nav.links a{font-size:14.5px;}
+  html[lang="fa"] .about-bio p{font-size:17px;}
+  html[lang="fa"] .about-bio p:first-of-type{font-size:22px;line-height:1.9;}
+  html[lang="fa"] .award-row{font-size:15px;}
+  html[lang="fa"] .award-row .loc,
+  html[lang="fa"] .work-row .meta,
+  html[lang="fa"] .t-body .venue,
+  html[lang="fa"] .t-body .piece,
+  html[lang="fa"] .disc-card .role,
+  html[lang="fa"] .disc-card .label{font-size:14px;}
+  html[lang="fa"] .work-row .title,
+  html[lang="fa"] .t-body h4{font-size:17.5px;}
+  html[lang="fa"] .work-detail-field .lbl,
+  html[lang="fa"] .contact-detail .lbl,
+  html[lang="fa"] .field label,
+  html[lang="fa"] .about-divider span,
+  html[lang="fa"] .press-item .src,
+  html[lang="fa"] .work-group h3{font-size:13px;}
+  html[lang="fa"] .work-detail-field .val{font-size:14.5px;}
+  html[lang="fa"] .work-statement{font-size:15px;line-height:2;}
+  html[lang="fa"] .t-date{font-size:15px;}
+  html[lang="fa"] .press-item p{font-size:16px;}
+  html[lang="fa"] .btn,
+  html[lang="fa"] .t-body .evlink,
+  html[lang="fa"] .press-item a,
+  html[lang="fa"] .work-listen-link a,
+  html[lang="fa"] .disc-card .listen{font-size:13px;}
+  html[lang="fa"] .disc-card h4{font-size:19px;}
+  html[lang="fa"] .field input,
+  html[lang="fa"] .field textarea{font-family:var(--body);}
+  .field input, .field textarea{unicode-bidi:plaintext;}
+  @media (max-width:640px){
+    html[lang="fa"] .hero-title{font-size:13.5px;}
   }
 </style>
 </head>
 <body>
-
 <header>
-  <div class="nav-inner">
-    <a href="#home" class="nav-name">Mahdis Golzar Kashani</a>
-    <nav class="links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#works">Compositions</a>
-      <a href="#concerts">Concerts</a>
-      <a href="#press">Press</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
-  </div>
+<div class="nav-inner">
+<a class="nav-name" data-fa="مهدیس گلزار کاشانی" href="#home">Mahdis Golzar Kashani</a>
+<nav class="links" id="navLinks">
+<a data-fa="درباره" href="#about">About</a>
+<a data-fa="آثار" href="#works">Compositions</a>
+<a data-fa="اجراها" href="#concerts">Concerts</a>
+<a data-fa="رسانه" href="#press">Press</a>
+<a data-fa="تماس" href="#contact">Contact</a>
+</nav>
+<div class="nav-right">
+<button aria-label="Switch language to Persian" class="lang-btn" id="langBtn" type="button">FA</button>
+<button aria-expanded="false" aria-label="Menu" class="nav-toggle" id="navToggle" type="button">☰</button>
+</div>
+</div>
 </header>
-
 <section class="hero" id="home" style="border-bottom:none;padding:0;">
-  <div class="hero-image">
-    <picture>
-      <source media="(max-width:640px)" srcset="hero-mobile.jpeg">
-      <img src="hero.jpg" alt="Mahdis Golzar Kashani">
-    </picture>
-    <div class="hero-title">Composer <em>·</em> Pianist</div>
-  </div>
+<div class="hero-image">
+<picture>
+<source media="(max-width:640px)" srcset="hero-mobile.jpeg"/>
+<img alt="Mahdis Golzar Kashani" src="hero.jpg"/>
+</picture>
+<div class="hero-title" data-fa="آهنگساز &lt;em&gt;·&lt;/em&gt; پیانیست">Composer <em>·</em> Pianist</div>
+</div>
 </section>
-
 <section id="about">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>About</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-photo">
-        <img src="about_1.jpg" alt="Mahdis Golzar Kashani portrait" id="aboutPhotoImg">
-      </div>
-      <div class="about-bio">
-        <div id="bioText">
-          <p>Mahdis Golzar Kashani is an Iranian composer and pianist based in London, whose work draws on classical Persian poetry and texts, and traditional Persian visual art, fused with the language and technique of Western contemporary classical music.</p>
-          <p>Her music has been broadcast on BBC Radio 3, Deutschland Radio, and NPO Klassieke, and performed at the Edinburgh International Festival, the Heidelberg Music Festival, the Fränkischer Sommer, the Dubrovnik Summer Festival, the Kennedy Center, Roulette, and National Sawdust, New York.</p>
-          <p>She has received commissions from the Sitkovetsky Trio, the Hoolan Ensemble, the Hypercube Ensemble, the Hermes Ensemble, and the Babylon Orchestra, as well as from individual virtuoso performers and international festivals.</p>
-          <p>She has received over ten international prizes and selections, including from the IAWM Search for New Music, Crossing Borders Music, the Sacrarium Competition, Opera Contempo, and the KLK New Music Festival, and her work has been presented at venues and festivals across Europe, North and South America, Asia, and Australia, including the Bozar Centre for Fine Arts in Brussels, the Bon Festival, and the Oxford Lieder Festival.</p>
-        </div>
-
-        <div class="about-divider"><div class="line"></div><span>Selected Prizes</span><div class="line"></div></div>
-
-        <div class="awards-list" id="awardsList">
-          <div class="award-row">
-            <div class="yr">2023</div>
-            <div class="what"><em>Heart Snatcher</em> · Duet Soprano & Piano — Opera Contempo Composition Competition</div>
-            <div class="loc">USA</div>
-          </div>
-          <div class="award-row">
-            <div class="yr">2020</div>
-            <div class="what"><em>Faghan</em> · String Quartet — International Expressions Composition Competition</div>
-            <div class="loc">Mexico</div>
-          </div>
-          <div class="award-row">
-            <div class="yr">2019</div>
-            <div class="what"><em>And the Moses Drowned</em> · String Quartet — Crossing Borders Music Competition</div>
-            <div class="loc">Chicago, USA</div>
-          </div>
-          <div class="award-row">
-            <div class="yr">2018</div>
-            <div class="what"><em>And the Moses Drowned</em> · String Quartet — Sonic Liberation International Composition Competition</div>
-            <div class="loc">Boston, USA</div>
-          </div>
-          <div class="award-row">
-            <div class="yr">2016</div>
-            <div class="what"><em>The Firmament</em> · String Orchestra, Finalist — Seattle Metropolitan Chamber Orchestra Competition</div>
-            <div class="loc">USA</div>
-          </div>
-          <div class="award-row">
-            <div class="yr">2015</div>
-            <div class="what"><em>Battle of Zahhak and Fereydoun</em> · Full Orchestra — Theodor Front Prize, 34th IAWM Search for New Music</div>
-            <div class="loc">USA</div>
-          </div>
-          <div class="award-row">
-            <div class="yr">2014</div>
-            <div class="what"><em>Battle of Zahhak and Fereydoun</em> · Full Orchestra — Epic Persia Competition</div>
-            <div class="loc">England</div>
-          </div>
-          <div class="award-row">
-            <div class="yr">2013</div>
-            <div class="what"><em>Faghan</em> · String Quartet — Orient Occident International Composition Competition</div>
-            <div class="loc">Ukraine</div>
-          </div>
-        </div>
-
-        <div class="gallery-strip" id="galleryStrip">
-          <img src="gallery_03.jpg" alt="" loading="lazy">
-          <img src="gallery_18.jpg" alt="" loading="lazy">
-          <img src="gallery_11.jpg" alt="" loading="lazy">
-          <img src="gallery_06.jpg" alt="" loading="lazy">
-          <img src="gallery_15.jpg" alt="" loading="lazy">
-          <img src="gallery_09.jpg" alt="" loading="lazy">
-          <img src="gallery_19.jpg" alt="" loading="lazy">
-          <img src="gallery_04.jpg" alt="" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="wrap">
+<div class="section-head">
+<h2 data-fa="درباره">About</h2>
+</div>
+<div class="about-grid">
+<div class="about-photo">
+<img alt="Mahdis Golzar Kashani portrait" id="aboutPhotoImg" src="about_1.jpg"/>
+</div>
+<div class="about-bio">
+<div id="bioText">
+<p data-fa="مهدیس گلزار کاشانی آهنگساز و پیانیست ایرانی مقیم لندن است. آثار او از شعر و متون کلاسیک فارسی و هنرهای تجسمی سنتی ایران الهام می‌گیرند و با زبان و تکنیک موسیقی کلاسیک معاصر غرب درآمیخته‌اند.">Mahdis Golzar Kashani is an Iranian composer and pianist based in London, whose work draws on classical Persian poetry and texts, and traditional Persian visual art, fused with the language and technique of Western contemporary classical music.</p>
+<p data-fa="موسیقی او از رادیو ۳ بی‌بی‌سی، &lt;bdi&gt;Deutschland Radio&lt;/bdi&gt; و &lt;bdi&gt;NPO Klassieke&lt;/bdi&gt; پخش شده و در جشنوارهٔ بین‌المللی ادینبورگ، جشنوارهٔ موسیقی هایدلبرگ، &lt;bdi&gt;Fränkischer Sommer&lt;/bdi&gt;، جشنوارهٔ تابستانی دوبرونیک، مرکز کندی، &lt;bdi&gt;Roulette&lt;/bdi&gt; و &lt;bdi&gt;National Sawdust&lt;/bdi&gt; در نیویورک اجرا شده است.">Her music has been broadcast on BBC Radio 3, Deutschland Radio, and NPO Klassieke, and performed at the Edinburgh International Festival, the Heidelberg Music Festival, the Fränkischer Sommer, the Dubrovnik Summer Festival, the Kennedy Center, Roulette, and National Sawdust, New York.</p>
+<p data-fa="او از &lt;bdi&gt;Sitkovetsky Trio&lt;/bdi&gt;، &lt;bdi&gt;Hoolan Ensemble&lt;/bdi&gt;، &lt;bdi&gt;Hypercube Ensemble&lt;/bdi&gt;، &lt;bdi&gt;Hermes Ensemble&lt;/bdi&gt; و &lt;bdi&gt;Babylon Orchestra&lt;/bdi&gt;، و همچنین از نوازندگان چیره‌دست و جشنواره‌های بین‌المللی سفارش دریافت کرده است.">She has received commissions from the Sitkovetsky Trio, the Hoolan Ensemble, the Hypercube Ensemble, the Hermes Ensemble, and the Babylon Orchestra, as well as from individual virtuoso performers and international festivals.</p>
+<p data-fa="او بیش از ده جایزه و انتخاب بین‌المللی دریافت کرده است، از جمله از &lt;bdi&gt;IAWM Search for New Music&lt;/bdi&gt;، &lt;bdi&gt;Crossing Borders Music&lt;/bdi&gt;، مسابقهٔ &lt;bdi&gt;Sacrarium&lt;/bdi&gt;، &lt;bdi&gt;Opera Contempo&lt;/bdi&gt; و جشنوارهٔ موسیقی نوین &lt;bdi&gt;KLK&lt;/bdi&gt;؛ و آثارش در سالن‌ها و جشنواره‌هایی در سراسر اروپا، آمریکای شمالی و جنوبی، آسیا و استرالیا ارائه شده است، از جمله مرکز هنرهای زیبای &lt;bdi&gt;Bozar&lt;/bdi&gt; در بروکسل، &lt;bdi&gt;Bon Festival&lt;/bdi&gt; و جشنوارهٔ &lt;bdi&gt;Oxford Lieder&lt;/bdi&gt;.">She has received over ten international prizes and selections, including from the IAWM Search for New Music, Crossing Borders Music, the Sacrarium Competition, Opera Contempo, and the KLK New Music Festival, and her work has been presented at venues and festivals across Europe, North and South America, Asia, and Australia, including the Bozar Centre for Fine Arts in Brussels, the Bon Festival, and the Oxford Lieder Festival.</p>
+</div>
+<div class="about-divider"><div class="line"></div><span data-fa="جوایز منتخب">Selected Prizes</span><div class="line"></div></div>
+<div class="awards-list" id="awardsList">
+<div class="award-row">
+<div class="yr" data-fa="۲۰۲۳">2023</div>
+<div class="what" data-fa="&lt;em&gt;&lt;bdi&gt;Heart Snatcher&lt;/bdi&gt;&lt;/em&gt; · دوئت سوپرانو و پیانو — مسابقهٔ آهنگسازی &lt;bdi&gt;Opera Contempo&lt;/bdi&gt;"><em>Heart Snatcher</em> · Duet Soprano &amp; Piano — Opera Contempo Composition Competition</div>
+<div class="loc" data-fa="ایالات متحده">USA</div>
+</div>
+<div class="award-row">
+<div class="yr" data-fa="۲۰۲۰">2020</div>
+<div class="what" data-fa="&lt;em&gt;&lt;bdi&gt;Faghan&lt;/bdi&gt;&lt;/em&gt; · کوارتت زهی — مسابقهٔ بین‌المللی آهنگسازی &lt;bdi&gt;International Expressions&lt;/bdi&gt;"><em>Faghan</em> · String Quartet — International Expressions Composition Competition</div>
+<div class="loc" data-fa="مکزیک">Mexico</div>
+</div>
+<div class="award-row">
+<div class="yr" data-fa="۲۰۱۹">2019</div>
+<div class="what" data-fa="&lt;em&gt;&lt;bdi&gt;And the Moses Drowned&lt;/bdi&gt;&lt;/em&gt; · کوارتت زهی — مسابقهٔ موسیقی &lt;bdi&gt;Crossing Borders&lt;/bdi&gt;"><em>And the Moses Drowned</em> · String Quartet — Crossing Borders Music Competition</div>
+<div class="loc" data-fa="شیکاگو، ایالات متحده">Chicago, USA</div>
+</div>
+<div class="award-row">
+<div class="yr" data-fa="۲۰۱۸">2018</div>
+<div class="what" data-fa="&lt;em&gt;&lt;bdi&gt;And the Moses Drowned&lt;/bdi&gt;&lt;/em&gt; · کوارتت زهی — مسابقهٔ بین‌المللی آهنگسازی &lt;bdi&gt;Sonic Liberation&lt;/bdi&gt;"><em>And the Moses Drowned</em> · String Quartet — Sonic Liberation International Composition Competition</div>
+<div class="loc" data-fa="بوستون، ایالات متحده">Boston, USA</div>
+</div>
+<div class="award-row">
+<div class="yr" data-fa="۲۰۱۶">2016</div>
+<div class="what" data-fa="&lt;em&gt;&lt;bdi&gt;The Firmament&lt;/bdi&gt;&lt;/em&gt; · ارکستر زهی، فینالیست — مسابقهٔ ارکستر مجلسی &lt;bdi&gt;Seattle Metropolitan&lt;/bdi&gt;"><em>The Firmament</em> · String Orchestra, Finalist — Seattle Metropolitan Chamber Orchestra Competition</div>
+<div class="loc" data-fa="ایالات متحده">USA</div>
+</div>
+<div class="award-row">
+<div class="yr" data-fa="۲۰۱۵">2015</div>
+<div class="what" data-fa="&lt;em&gt;&lt;bdi&gt;Battle of Zahhak and Fereydoun&lt;/bdi&gt;&lt;/em&gt; · ارکستر کامل — جایزهٔ &lt;bdi&gt;Theodor Front&lt;/bdi&gt;، سی‌وچهارمین دورهٔ &lt;bdi&gt;IAWM Search for New Music&lt;/bdi&gt;"><em>Battle of Zahhak and Fereydoun</em> · Full Orchestra — Theodor Front Prize, 34th IAWM Search for New Music</div>
+<div class="loc" data-fa="ایالات متحده">USA</div>
+</div>
+<div class="award-row">
+<div class="yr" data-fa="۲۰۱۴">2014</div>
+<div class="what" data-fa="&lt;em&gt;&lt;bdi&gt;Battle of Zahhak and Fereydoun&lt;/bdi&gt;&lt;/em&gt; · ارکستر کامل — مسابقهٔ &lt;bdi&gt;Epic Persia&lt;/bdi&gt;"><em>Battle of Zahhak and Fereydoun</em> · Full Orchestra — Epic Persia Competition</div>
+<div class="loc" data-fa="انگلستان">England</div>
+</div>
+<div class="award-row">
+<div class="yr" data-fa="۲۰۱۳">2013</div>
+<div class="what" data-fa="&lt;em&gt;&lt;bdi&gt;Faghan&lt;/bdi&gt;&lt;/em&gt; · کوارتت زهی — مسابقهٔ بین‌المللی آهنگسازی &lt;bdi&gt;Orient Occident&lt;/bdi&gt;"><em>Faghan</em> · String Quartet — Orient Occident International Composition Competition</div>
+<div class="loc" data-fa="اوکراین">Ukraine</div>
+</div>
+</div>
+<div class="gallery-strip" id="galleryStrip">
+<img alt="" loading="lazy" src="gallery_03.jpg"/>
+<img alt="" loading="lazy" src="gallery_18.jpg"/>
+<img alt="" loading="lazy" src="gallery_11.jpg"/>
+<img alt="" loading="lazy" src="gallery_06.jpg"/>
+<img alt="" loading="lazy" src="gallery_15.jpg"/>
+<img alt="" loading="lazy" src="gallery_09.jpg"/>
+<img alt="" loading="lazy" src="gallery_19.jpg"/>
+<img alt="" loading="lazy" src="gallery_04.jpg"/>
+</div>
+</div>
+</div>
+</div>
 </section>
-
 <section id="works">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Compositions <span style="color:var(--muted-2);font-size:0.5em;">&amp; Discography</span></h2>
-    </div>
-
-    <div class="work-groups" id="workGroups">
-
-      <div class="work-group">
-        <h3>Chamber Works</h3>
-        <div class="work-list">
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">A Deep Breath Between Two Bullets</div>
-              <div class="meta">2025 · Quartet</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Flute, Oboe, Clarinet, Acoustic Guitar</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">7'</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered</div><div class="val">Hoolan Ensemble, 2025</div></div>
-              <div class="work-statement">In societies where dictatorships take hold, atomization of the community becomes a key instrument of oppression. By dismantling social interactions, silencing independent voices, and weakening the sense of collective responsibility, people are turned into isolated and scattered fragments, unable to listen to or empathize with one another. In such an environment, enforced individualism replaces solidarity, paving the way for absolute domination.</div>
-              <div class="work-listen-link"><a href="https://hoolanensemble.com/divided-nations" target="_blank" rel="noopener">More Details</a></div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">To the Pointer Stars</div>
-              <div class="meta">2024 · Piano Trio</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Piano Trio</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">12'</div></div>
-              <div class="work-detail-field"><div class="lbl">Commissioned by</div><div class="val">Sitkovetsky Trio</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered</div><div class="val">Sitkovetsky Trio, 2025, Fränkischer Sommer Festival</div></div>
-              <div class="work-statement">Suppression and elimination of intellectuals is a common practice of totalitarian regimes. This piece is dedicated to the memory of those who were sacrificed for defending freedom of thought, and is inspired by those who fell in the fight for free thought.</div>
-              <div class="work-listen-link"><a href="https://www.fraenkischer-sommer.de/1e590abb-c13f-143e-35e2-8e8a68c71910" target="_blank" rel="noopener">More Details</a></div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">Let It Remain for Liberation Day</div>
-              <div class="meta">2022 · Quintet</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Oboe, Clarinet, Saxophone, Bass Clarinet, Bassoon</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">14'</div></div>
-              <div class="work-detail-field"><div class="lbl">Commissioned by</div><div class="val">Woodwork Reed Quintet</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered</div><div class="val">Woodwork Reed Quintet, 2025, Belgaum</div></div>
-              <div class="work-statement">The final days of writing this piece, which is based on the local dances of four regions of Iran, coincided with the killing of the Iranian girl, Mahsa Amini, and the Women, Life, Freedom movement. Therefore, I chose the title of the work to be "Let it remain for the Liberation days," in hopes of Iran's liberation.</div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">Torrent of Turmoil</div>
-              <div class="meta">2022 · String Quartet</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">String Quartet</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">7'</div></div>
-              <div class="work-detail-field"><div class="lbl">Status</div><div class="val">Non-commissioned, unperformed</div></div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">The Phoenix</div>
-              <div class="meta">2020 · Song Cycle, Quintet</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Shourangiz, Soprano, Bass Baritone, Piano, Cello</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">55'</div></div>
-              <div class="work-detail-field"><div class="lbl">Commissioned by</div><div class="val">Heidelberg Festival, 2020</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered</div><div class="val">Oxford International Song Festival, Holywell Music Room, Oct 2023</div></div>
-              <div class="work-statement">Inspired by "On the Reality of Love" by Shihabuddin Yahya Suhrawardi (master of Illumination), composed in six movements: Intellect, Beauty, Love, Sorrow, Astonishment, and Light — tracing how beauty, love, and sorrow, born from one source, lead through despair into a wilderness of astonishment.</div>
-              <div class="work-listen-link"><a href="https://soundcloud.com/mahdis-golzar-kashani/sets/the-phoenix" target="_blank" rel="noopener">Listen</a></div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">The Cat's Suffering</div>
-              <div class="meta">2020 · Piano Trio</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Piano Trio</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">12'</div></div>
-              <div class="work-detail-field"><div class="lbl">Status</div><div class="val">Non-commissioned</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered by</div><div class="val">Sitkovetsky Trio</div></div>
-              <div class="work-statement">People's view on objects is idiosyncratic; identity shifts in the eye of the beholder. For many years the map of Iran, my home country, has been likened to a cat — and I have been living in the throat of this cat for many years.</div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">Heaven Has No Other Prayer Niche but Love</div>
-              <div class="meta">2018 · Quartet</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Piano, Saxophone, Guitar, Percussion</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">9'</div></div>
-              <div class="work-detail-field"><div class="lbl">Commissioned by</div><div class="val">Hypercube Ensemble</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered</div><div class="val">Hypercube Ensemble</div></div>
-              <div class="work-statement">A sonic translation of Eastern aesthetics in praise of beauty and the human form, drawing on the Amorous Lyrics of the mystic poet Nezami Ganjavi — built on the foundation of his "Shirin and Khosrow," a tragic romance written eight centuries ago.</div>
-              <div class="work-listen-link"><a href="https://soundcloud.com/mahdis-golzar-kashani/heaven-has-no-other-prayer-niche-but-love" target="_blank" rel="noopener">Listen</a></div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">Chasing the Wind</div>
-              <div class="meta">2018 · Chamber Ensemble</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Kamanche, Ney, Oud, Clarinet, Saxophone, Violin, Viola, Cello</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">12'</div></div>
-              <div class="work-detail-field"><div class="lbl">Commissioned by</div><div class="val">Babylon Orchestra</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered</div><div class="val">Babylon Orchestra, Oct 2018, Berlin, Germany</div></div>
-              <div class="work-statement">Inspired by the poetry of Galal Alahmadi.</div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">And the Moses Drowned</div>
-              <div class="meta">2017 · String Quartet</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">String Quartet</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">14'</div></div>
-              <div class="work-detail-field"><div class="lbl">Commissioned by</div><div class="val">Heidelberg Music Festival</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered</div><div class="val">Heidelberg Music Festival, 2017, Germany</div></div>
-              <div class="work-statement">One in every five fallen civilian bodies in the Syrian war was smaller than the others. One in every five ascending souls was lighter than the others. This piece is dedicated to the memory of the more than 25,000 smaller bodies and lighter souls — to Aylan Kurdi and all innocent children fallen victim to war.</div>
-              <div class="work-listen-link"><a href="https://www.youtube.com/watch?v=wJ0aleJhsZU" target="_blank" rel="noopener">Listen</a></div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">This Is Crime</div>
-              <div class="meta">2017 · Sextet</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Soprano, String Quartet, Bassoon</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">8'30"</div></div>
-              <div class="work-detail-field"><div class="lbl">Commissioned by</div><div class="val">Haft Craft Ensemble, 2017, Belgium</div></div>
-              <div class="work-statement">Inspired by the poem "Retribution" by Ahmad Shamlou.</div>
-              <div class="work-listen-link"><a href="https://soundcloud.com/mahdis-golzar-kashani/this-is-crime" target="_blank" rel="noopener">Listen</a></div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">Fight &amp; Feast</div>
-              <div class="meta">2017 · Septet</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Fight: Flute, Mezzo Soprano, Piano, Violin, Cello · Feast: Clarinet, Percussion, Violin, Viola, Cello</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">Fight 8' · Feast 6'</div></div>
-              <div class="work-detail-field"><div class="lbl">Commissioned by</div><div class="val">Hermes Ensemble, 2018, Belgium</div></div>
-              <div class="work-statement">Fight and Feast were written according to poem number 316 by Hafez Shirazi.</div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">The Little Black Fish</div>
-              <div class="meta">2016 · Quintet</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">String Quartet, Bassoon</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">9'</div></div>
-              <div class="work-detail-field"><div class="lbl">Commissioned by</div><div class="val">Haft Craft Ensemble</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered</div><div class="val">Haft Craft Ensemble, 2014, Bozar Concert Hall, Brussels</div></div>
-              <div class="work-statement">Based on the story of The Little Black Fish by Samad Behrangi.</div>
-              <div class="work-listen-link"><a href="https://soundcloud.com/mahdis-golzar-kashani/the-little-black-fish" target="_blank" rel="noopener">Listen</a></div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">Heart Snatcher</div>
-              <div class="meta">2016 · Duet, Soprano &amp; Piano</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Piano, Soprano</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">7'</div></div>
-              <div class="work-detail-field"><div class="lbl">Commissioned by</div><div class="val">MelosLogos Festival, 2016, Germany</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered by</div><div class="val">Sheyda Damghani (soprano), Burkhard Kehring (piano)</div></div>
-              <div class="work-statement">Written on Ghazal No. 1403 by Rumi, from the Divan-e Shams.</div>
-              <div class="work-listen-link"><a href="https://soundcloud.com/mahdis-golzar-kashani/heart-snatcher-song-pianovoice" target="_blank" rel="noopener">Listen</a></div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">Flight of a Captive</div>
-              <div class="meta">2015 · Duet</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Bassoon, Piano</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">10'</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered by</div><div class="val">Geert Callaert (piano), Bert Helsen (bassoon)</div></div>
-              <div class="work-statement">Inspired by the sacrifice of an Iranian soldier who lost his life defending Iran's borders.</div>
-              <div class="work-listen-link"><a href="https://www.youtube.com/watch?v=M7ZKPM9ENnM" target="_blank" rel="noopener">Listen</a></div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">Concerto for Clarinet and Ensemble</div>
-              <div class="meta">2014 · Septet</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Clarinet in A, Flute, Percussion, Marimba, Vibraphone, Accordion, Contrabass</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">8'</div></div>
-              <div class="work-detail-field"><div class="lbl">Commissioned by</div><div class="val">Lemmensinstituut, Luca School of Arts</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered</div><div class="val">Lemmensinstituut, Luca School of Arts, 2015, Belgium</div></div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">In a Corner of Endurance</div>
-              <div class="meta">2013 · Duet</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Piano, Percussion (Marimba, Vibraphone)</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">12'</div></div>
-              <div class="work-detail-field"><div class="lbl">Status</div><div class="val">Non-commissioned, unperformed</div></div>
-            </div></div>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="work-group">
-        <h3>Solo Works</h3>
-        <div class="work-list">
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">The Little Sparrow, Ashi Mashi</div>
-              <div class="meta">2018 · Solo Harpsichord</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Solo Harpsichord</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">7'</div></div>
-              <div class="work-detail-field"><div class="lbl">Commissioned by</div><div class="val">Koninklijk Conservatorium, Belgium</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered by</div><div class="val">Liselotte Sels, Koninklijk Conservatorium, 2018</div></div>
-              <div class="work-statement">Inspired by the Persian tale "Ashi Mashi."</div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">Miniatures</div>
-              <div class="meta">2014 · Solo Harp</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Solo Harp</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">5'</div></div>
-              <div class="work-detail-field"><div class="lbl">Status</div><div class="val">Non-commissioned, unperformed</div></div>
-              <div class="work-statement">Inspired by Iranian classical music.</div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">Nothing</div>
-              <div class="meta">2014 · Solo Piano</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Solo Piano</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">5'</div></div>
-              <div class="work-detail-field"><div class="lbl">Status</div><div class="val">Non-commissioned</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered by</div><div class="val">Geert Callaert, Roudaki Hall, Tehran, Iran, 2015</div></div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">Persian Dances</div>
-              <div class="meta">2013 · Solo Guitar</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Solo Guitar</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">9'</div></div>
-              <div class="work-detail-field"><div class="lbl">Commissioned by</div><div class="val">Arnaldo Freire</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered by</div><div class="val">Arnaldo Freire, UNAM University, Mexico, 2013</div></div>
-              <div class="work-listen-link"><a href="https://www.youtube.com/watch?v=HT2isCH5wTM" target="_blank" rel="noopener">Listen</a></div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">Old Friend</div>
-              <div class="meta">2013 · Solo Piano</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Solo Piano</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">7'</div></div>
-              <div class="work-detail-field"><div class="lbl">Status</div><div class="val">Non-commissioned</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered by</div><div class="val">Geert Callaert, Lemmensinstituut, Luca School of Arts, 2015, Belgium</div></div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">Persian Frames</div>
-              <div class="meta">2012 · Solo Piano</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Solo Piano</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">45'</div></div>
-              <div class="work-detail-field"><div class="lbl">Commissioned by</div><div class="val">4020 Music Festival</div></div>
-              <div class="work-detail-field"><div class="lbl">Premiered by</div><div class="val">Suyang Kim, 4020 Music Festival, Brucknerhaus Linz, Austria, 2013</div></div>
-              <div class="work-statement">Inspired by seven miniature paintings by Mahmoud Farshchian.</div>
-              <div class="work-listen-link"><a href="https://soundcloud.com/mahdis-golzar-kashani/persian-frames-movement-4" target="_blank" rel="noopener">Listen</a></div>
-            </div></div>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="work-group">
-        <h3>Orchestral Works</h3>
-        <div class="work-list">
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">The Firmament</div>
-              <div class="meta">2016 · String Orchestra</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">String Orchestra</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">6'</div></div>
-              <div class="work-detail-field"><div class="lbl">Status</div><div class="val">Non-commissioned, unperformed</div></div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">Battle of Zahhak and Fereydoun</div>
-              <div class="meta">2015 · Orchestral</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Full Orchestra</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">8'</div></div>
-              <div class="work-detail-field"><div class="lbl">Status</div><div class="val">Non-commissioned, unperformed</div></div>
-              <div class="work-statement">Drawn from the Shahnameh: before Fereydoun's birth, the tyrant Zahhak dreamed a young man would overthrow him and hunted for the child. Raised in hiding on Mount Alborz, Fereydoun later returned, learned of his father's death, and rose against Zahhak — leading to a great victory.</div>
-            </div></div>
-          </div>
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">A Piece for an Orchestra</div>
-              <div class="meta">2012 · Orchestral</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Full Orchestra</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">13'</div></div>
-              <div class="work-detail-field"><div class="lbl">Status</div><div class="val">Non-commissioned, unperformed</div></div>
-            </div></div>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="work-group">
-        <h3>Film Music</h3>
-        <div class="work-list">
-
-          <div class="work-item">
-            <div class="work-row" onclick="toggleWork(this)">
-              <div class="title">A Report of Manaslu</div>
-              <div class="meta">2015 · Documentary</div>
-              <div class="work-toggle">+</div>
-            </div>
-            <div class="work-details"><div class="work-details-inner">
-              <div class="work-detail-field"><div class="lbl">Instrumentation</div><div class="val">Piano, Violin, Cello, Taar, Soprano</div></div>
-              <div class="work-detail-field"><div class="lbl">Duration</div><div class="val">17'</div></div>
-              <div class="work-detail-field"><div class="lbl">Producer</div><div class="val">Ehsan Rasoulof, 2016</div></div>
-              <div class="work-detail-field"><div class="lbl">Director</div><div class="val">Reza Tofighjoo</div></div>
-              <div class="work-listen-link"><a href="https://soundcloud.com/mahdis-golzar-kashani/film-music" target="_blank" rel="noopener">Listen</a></div>
-            </div></div>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-
-    <div class="disc-grid" id="discGrid">
-      <div class="disc-card">
-        <div class="disc-cover"><img src="disc_sirventes.jpg" alt="Sirventès album cover"></div>
-        <h4>Sirventès</h4>
-        <div class="role">Composer — And the Moses Drowned</div>
-        <div class="label">New Focus Recordings · 2023</div>
-        <a class="listen" href="https://www.youtube.com/watch?v=wJ0aleJhsZU" target="_blank" rel="noopener">Listen</a>
-      </div>
-      <div class="disc-card">
-        <div class="disc-cover"><img src="disc_littleblackfish.jpg" alt="Little Black Fish album cover"></div>
-        <h4>Little Black Fish</h4>
-        <div class="role">Composer — This Is Crime</div>
-        <div class="label">HaftCraft Records · 2019</div>
-        <a class="listen" href="https://soundcloud.com/haftcraftensemble/sets/little-black-fish-1" target="_blank" rel="noopener">Listen</a>
-      </div>
-      <div class="disc-card">
-        <div class="disc-cover"><img src="disc_lastword.jpg" alt="The Last Word album cover"></div>
-        <h4>The Last Word</h4>
-        <div class="role">Pianist</div>
-        <div class="label">PHM Record · 2019</div>
-        <a class="listen" href="https://music.apple.com/ae/album/the-last-word/1457090997" target="_blank" rel="noopener">Listen</a>
-      </div>
-      <div class="disc-card">
-        <div class="disc-cover"><img src="disc_manaslu.jpg" alt="Report of Manaslu poster"></div>
-        <h4>Report of Manaslu</h4>
-        <div class="role">Composer &amp; Pianist (with Vahid Taremi)</div>
-        <div class="label">Esfand Studio · 2015</div>
-        <a class="listen" href="https://soundcloud.com/mahdis-golzar-kashani/film-music" target="_blank" rel="noopener">Listen</a>
-      </div>
-    </div>
-
-  </div>
+<div class="wrap">
+<div class="section-head">
+<h2 data-fa='آثار &lt;span style="color:var(--muted-2);font-size:0.5em;"&gt;و دیسکوگرافی&lt;/span&gt;'>Compositions <span style="color:var(--muted-2);font-size:0.5em;">&amp; Discography</span></h2>
+</div>
+<div class="work-groups" id="workGroups">
+<div class="work-group">
+<h3 data-fa="آثار مجلسی">Chamber Works</h3>
+<div class="work-list">
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">A Deep Breath Between Two Bullets</div>
+<div class="meta" data-fa="۲۰۲۵ · کوارتت">2025 · Quartet</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="فلوت، ابوا، کلارینت، گیتار آکوستیک">Flute, Oboe, Clarinet, Acoustic Guitar</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۷ دقیقه">7'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا">Premiered</div><div class="val" data-fa="&lt;bdi&gt;Hoolan Ensemble&lt;/bdi&gt;، ۲۰۲۵">Hoolan Ensemble, 2025</div></div>
+<div class="work-statement" data-fa="در جوامعی که دیکتاتوری ریشه می‌دواند، اتمیزه‌کردن جامعه به ابزاری کلیدی برای سرکوب بدل می‌شود. با از میان‌بردن تعاملات اجتماعی، خاموش‌کردن صداهای مستقل و تضعیف حس مسئولیت جمعی، مردم به پاره‌هایی منزوی و پراکنده تبدیل می‌شوند که دیگر نه می‌توانند به یکدیگر گوش بسپارند و نه همدلی کنند. در چنین فضایی، فردگرایی اجباری جای همبستگی را می‌گیرد و راه را برای سلطهٔ مطلق هموار می‌کند.">In societies where dictatorships take hold, atomization of the community becomes a key instrument of oppression. By dismantling social interactions, silencing independent voices, and weakening the sense of collective responsibility, people are turned into isolated and scattered fragments, unable to listen to or empathize with one another. In such an environment, enforced individualism replaces solidarity, paving the way for absolute domination.</div>
+<div class="work-listen-link"><a data-fa="جزئیات بیشتر" href="https://hoolanensemble.com/divided-nations" rel="noopener" target="_blank">More Details</a></div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">To the Pointer Stars</div>
+<div class="meta" data-fa="۲۰۲۴ · تریوی پیانو">2024 · Piano Trio</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="تریوی پیانو">Piano Trio</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۱۲ دقیقه">12'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="سفارش‌دهنده">Commissioned by</div><div class="val">Sitkovetsky Trio</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا">Premiered</div><div class="val" data-fa="&lt;bdi&gt;Sitkovetsky Trio&lt;/bdi&gt;، ۲۰۲۵، جشنوارهٔ &lt;bdi&gt;Fränkischer Sommer&lt;/bdi&gt;">Sitkovetsky Trio, 2025, Fränkischer Sommer Festival</div></div>
+<div class="work-statement" data-fa="سرکوب و حذف روشنفکران رویهٔ رایج حکومت‌های توتالیتر است. این اثر به یاد کسانی تقدیم شده که در راه دفاع از آزادی اندیشه قربانی شدند، و از کسانی الهام گرفته که در نبرد برای اندیشهٔ آزاد جان باختند.">Suppression and elimination of intellectuals is a common practice of totalitarian regimes. This piece is dedicated to the memory of those who were sacrificed for defending freedom of thought, and is inspired by those who fell in the fight for free thought.</div>
+<div class="work-listen-link"><a data-fa="جزئیات بیشتر" href="https://www.fraenkischer-sommer.de/1e590abb-c13f-143e-35e2-8e8a68c71910" rel="noopener" target="_blank">More Details</a></div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">Let It Remain for Liberation Day</div>
+<div class="meta" data-fa="۲۰۲۲ · کوینتت">2022 · Quintet</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="ابوا، کلارینت، ساکسوفون، کلارینت باس، فاگوت">Oboe, Clarinet, Saxophone, Bass Clarinet, Bassoon</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۱۴ دقیقه">14'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="سفارش‌دهنده">Commissioned by</div><div class="val">Woodwork Reed Quintet</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا">Premiered</div><div class="val" data-fa="&lt;bdi&gt;Woodwork Reed Quintet&lt;/bdi&gt;، ۲۰۲۵، بلژیک">Woodwork Reed Quintet, 2025, Belgium</div></div>
+<div class="work-statement" data-fa="واپسین روزهای نوشتن این اثر، که بر پایهٔ رقص‌های محلی چهار منطقه از ایران است، با کشته‌شدن دختر ایرانی، مهسا امینی، و جنبش «زن، زندگی، آزادی» همزمان شد. از این رو نام اثر را «&lt;bdi&gt;Let it remain for the Liberation days&lt;/bdi&gt;» گذاشتم، به امید آزادی ایران.">The final days of writing this piece, which is based on the local dances of four regions of Iran, coincided with the killing of the Iranian girl, Mahsa Amini, and the Women, Life, Freedom movement. Therefore, I chose the title of the work to be "Let it remain for the Liberation days," in hopes of Iran's liberation.</div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">Torrent of Turmoil</div>
+<div class="meta" data-fa="۲۰۲۲ · کوارتت زهی">2022 · String Quartet</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="کوارتت زهی">String Quartet</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۷ دقیقه">7'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="وضعیت">Status</div><div class="val" data-fa="بدون سفارش؛ اجرا نشده">Non-commissioned, unperformed</div></div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">The Phoenix</div>
+<div class="meta" data-fa="۲۰۲۰ · چرخهٔ آواز، کوینتت">2020 · Song Cycle, Quintet</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="شورانگیز، سوپرانو، باس‌باریتون، پیانو، ویولن‌سل">Shurangiz, Soprano, Bass Baritone, Piano, Cello</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۵۵ دقیقه">55'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="سفارش‌دهنده">Commissioned by</div><div class="val" data-fa="جشنوارهٔ هایدلبرگ، ۲۰۲۰">Heidelberg Festival, 2020</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا">Premiered</div><div class="val" data-fa="جشنوارهٔ بین‌المللی آواز آکسفورد، &lt;bdi&gt;Holywell Music Room&lt;/bdi&gt;، اکتبر ۲۰۲۳">Oxford International Song Festival, Holywell Music Room, Oct 2023</div></div>
+<div class="work-statement" data-fa="با الهام از «در حقیقت عشق» اثر شهاب‌الدین یحیی سهروردی (شیخ اشراق)، در شش بخش: عقل، حُسن، عشق، حُزن، حیرت و نور — که نشان می‌دهد چگونه زیبایی، عشق و اندوه، برخاسته از یک سرچشمه، از میان نومیدی به بیابان حیرت می‌رسند.">Inspired by "On the Reality of Love" by Shihabuddin Yahya Suhrawardi (master of Illumination), composed in six movements: Intellect, Beauty, Love, Sorrow, Astonishment, and Light — tracing how beauty, love, and sorrow, born from one source, lead through despair into a wilderness of astonishment.</div>
+<div class="work-listen-link"><a data-fa="گوش دهید" href="https://soundcloud.com/mahdis-golzar-kashani/sets/the-phoenix" rel="noopener" target="_blank">Listen</a></div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">The Cat's Suffering</div>
+<div class="meta" data-fa="۲۰۲۰ · تریوی پیانو">2020 · Piano Trio</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="تریوی پیانو">Piano Trio</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۱۲ دقیقه">12'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="وضعیت">Status</div><div class="val" data-fa="بدون سفارش">Non-commissioned</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا توسط">Premiered by</div><div class="val">Sitkovetsky Trio</div></div>
+<div class="work-statement" data-fa="نگاه آدم‌ها به اشیا ویژهٔ خود آن‌هاست؛ هویت در چشم بیننده دگرگون می‌شود. سال‌هاست که نقشهٔ ایران، سرزمین من، به گربه‌ای تشبیه می‌شود — و من سال‌هاست که در گلوی این گربه زندگی می‌کنم.">People's view on objects is idiosyncratic; identity shifts in the eye of the beholder. For many years the map of Iran, my home country, has been likened to a cat — and I have been living in the throat of this cat for many years.</div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">Heaven Has No Other Prayer Niche but Love</div>
+<div class="meta" data-fa="۲۰۱۸ · کوارتت">2018 · Quartet</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="پیانو، ساکسوفون، گیتار، سازهای کوبه‌ای">Piano, Saxophone, Guitar, Percussion</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۹ دقیقه">9'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="سفارش‌دهنده">Commissioned by</div><div class="val">Hypercube Ensemble</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا">Premiered</div><div class="val">Hypercube Ensemble</div></div>
+<div class="work-statement" data-fa="برگردانی صوتی از زیبایی‌شناسی شرقی در ستایش زیبایی و پیکر انسان، با الهام از غزل‌های عاشقانهٔ نظامی گنجوی، شاعر عارف — بر بنیاد «خسرو و شیرین» او، عاشقانه‌ای تراژیک که هشت سده پیش سروده شد.">A sonic translation of Eastern aesthetics in praise of beauty and the human form, drawing on the Amorous Lyrics of the mystic poet Nezami Ganjavi — built on the foundation of his "Shirin and Khosrow," a tragic romance written eight centuries ago.</div>
+<div class="work-listen-link"><a data-fa="گوش دهید" href="https://soundcloud.com/mahdis-golzar-kashani/heaven-has-no-other-prayer-niche-but-love" rel="noopener" target="_blank">Listen</a></div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">Chasing the Wind</div>
+<div class="meta" data-fa="۲۰۱۸ · گروه مجلسی">2018 · Chamber Ensemble</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="کمانچه، نی، عود، کلارینت، ساکسوفون، ویولن، ویولا، ویولن‌سل">Kamanche, Ney, Oud, Clarinet, Saxophone, Violin, Viola, Cello</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۱۲ دقیقه">12'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="سفارش‌دهنده">Commissioned by</div><div class="val">Babylon Orchestra</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا">Premiered</div><div class="val" data-fa="&lt;bdi&gt;Babylon Orchestra&lt;/bdi&gt;، اکتبر ۲۰۱۸، برلین، آلمان">Babylon Orchestra, Oct 2018, Berlin, Germany</div></div>
+<div class="work-statement" data-fa="با الهام از شعر جلال الاحمدی.">Inspired by the poetry of Galal Alahmadi.</div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">And the Moses Drowned</div>
+<div class="meta" data-fa="۲۰۱۷ · کوارتت زهی">2017 · String Quartet</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="کوارتت زهی">String Quartet</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۱۴ دقیقه">14'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="سفارش‌دهنده">Commissioned by</div><div class="val" data-fa="جشنوارهٔ موسیقی هایدلبرگ">Heidelberg Music Festival</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا">Premiered</div><div class="val" data-fa="جشنوارهٔ موسیقی هایدلبرگ، ۲۰۱۷، آلمان">Heidelberg Music Festival, 2017, Germany</div></div>
+<div class="work-statement" data-fa="از هر پنج پیکر غیرنظامیِ جان‌باخته در جنگ سوریه، یکی کوچک‌تر از بقیه بود. از هر پنج روحِ در صعود، یکی سبک‌تر از بقیه بود. این اثر به یاد بیش از ۲۵٬۰۰۰ پیکر کوچک‌تر و روح سبک‌تر تقدیم شده است — به آیلان کردی و همهٔ کودکان بی‌گناهی که قربانی جنگ شدند.">One in every five fallen civilian bodies in the Syrian war was smaller than the others. One in every five ascending souls was lighter than the others. This piece is dedicated to the memory of the more than 25,000 smaller bodies and lighter souls — to Aylan Kurdi and all innocent children fallen victim to war.</div>
+<div class="work-listen-link"><a data-fa="گوش دهید" href="https://www.youtube.com/watch?v=wJ0aleJhsZU" rel="noopener" target="_blank">Listen</a></div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">This Is Crime</div>
+<div class="meta" data-fa="۲۰۱۷ · سکستت">2017 · Sextet</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="سوپرانو، کوارتت زهی، فاگوت">Soprano, String Quartet, Bassoon</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۸ دقیقه و ۳۰ ثانیه">8'30"</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="سفارش‌دهنده">Commissioned by</div><div class="val" data-fa="&lt;bdi&gt;Haft Craft Ensemble&lt;/bdi&gt;، ۲۰۱۷، بلژیک">Haft Craft Ensemble, 2017, Belgium</div></div>
+<div class="work-statement" data-fa="با الهام از شعر «کیفر» اثر احمد شاملو.">Inspired by the poem "Retribution" by Ahmad Shamlou.</div>
+<div class="work-listen-link"><a data-fa="گوش دهید" href="https://soundcloud.com/mahdis-golzar-kashani/this-is-crime" rel="noopener" target="_blank">Listen</a></div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">Fight &amp; Feast</div>
+<div class="meta" data-fa="۲۰۱۷ · سپتت">2017 · Septet</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="&lt;bdi&gt;Fight&lt;/bdi&gt;: فلوت، مزوسوپرانو، پیانو، ویولن، ویولن‌سل · &lt;bdi&gt;Feast&lt;/bdi&gt;: کلارینت، سازهای کوبه‌ای، ویولن، ویولا، ویولن‌سل">Fight: Flute, Mezzo Soprano, Piano, Violin, Cello · Feast: Clarinet, Percussion, Violin, Viola, Cello</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="&lt;bdi&gt;Fight&lt;/bdi&gt; ۸ دقیقه · &lt;bdi&gt;Feast&lt;/bdi&gt; ۶ دقیقه">Fight 8' · Feast 6'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="سفارش‌دهنده">Commissioned by</div><div class="val" data-fa="&lt;bdi&gt;Hermes Ensemble&lt;/bdi&gt;، ۲۰۱۸، بلژیک">Hermes Ensemble, 2018, Belgium</div></div>
+<div class="work-statement" data-fa="&lt;bdi&gt;Fight&lt;/bdi&gt; و &lt;bdi&gt;Feast&lt;/bdi&gt; بر پایهٔ غزل شمارهٔ ۳۱۶ حافظ شیرازی نوشته شده‌اند.">Fight and Feast were written according to poem number 316 by Hafez Shirazi.</div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">The Little Black Fish</div>
+<div class="meta" data-fa="۲۰۱۶ · کوینتت">2016 · Quintet</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="کوارتت زهی، فاگوت">String Quartet, Bassoon</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۹ دقیقه">9'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="سفارش‌دهنده">Commissioned by</div><div class="val">Haft Craft Ensemble</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا">Premiered</div><div class="val" data-fa="&lt;bdi&gt;Haft Craft Ensemble&lt;/bdi&gt;، ۲۰۱۴، سالن کنسرت &lt;bdi&gt;Bozar&lt;/bdi&gt;، بروکسل">Haft Craft Ensemble, 2014, Bozar Concert Hall, Brussels</div></div>
+<div class="work-statement" data-fa="بر پایهٔ داستان «ماهی سیاه کوچولو» نوشتهٔ صمد بهرنگی.">Based on the story of The Little Black Fish by Samad Behrangi.</div>
+<div class="work-listen-link"><a data-fa="گوش دهید" href="https://soundcloud.com/mahdis-golzar-kashani/the-little-black-fish" rel="noopener" target="_blank">Listen</a></div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">Heart Snatcher</div>
+<div class="meta" data-fa="۲۰۱۶ · دوئت، سوپرانو و پیانو">2016 · Duet, Soprano &amp; Piano</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="پیانو، سوپرانو">Piano, Soprano</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۷ دقیقه">7'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="سفارش‌دهنده">Commissioned by</div><div class="val" data-fa="جشنوارهٔ &lt;bdi&gt;MelosLogos&lt;/bdi&gt;، ۲۰۱۶، آلمان">MelosLogos Festival, 2016, Germany</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا توسط">Premiered by</div><div class="val" data-fa="شیدا دامغانی (سوپرانو)، &lt;bdi&gt;Burkhard Kehring&lt;/bdi&gt; (پیانو)">Sheyda Damghani (soprano), Burkhard Kehring (piano)</div></div>
+<div class="work-statement" data-fa="بر پایهٔ غزل شمارهٔ ۱۴۰۳ مولانا، از دیوان شمس.">Written on Ghazal No. 1403 by Rumi, from the Divan-e Shams.</div>
+<div class="work-listen-link"><a data-fa="گوش دهید" href="https://soundcloud.com/mahdis-golzar-kashani/heart-snatcher-song-pianovoice" rel="noopener" target="_blank">Listen</a></div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">Flight of a Captive</div>
+<div class="meta" data-fa="۲۰۱۵ · دوئت">2015 · Duet</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="فاگوت، پیانو">Bassoon, Piano</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۱۰ دقیقه">10'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا توسط">Premiered by</div><div class="val" data-fa="&lt;bdi&gt;Geert Callaert&lt;/bdi&gt; (پیانو)، &lt;bdi&gt;Bert Helsen&lt;/bdi&gt; (فاگوت)">Geert Callaert (piano), Bert Helsen (bassoon)</div></div>
+<div class="work-statement" data-fa="با الهام از فداکاری یک سرباز ایرانی که در دفاع از مرزهای ایران جان باخت.">Inspired by the sacrifice of an Iranian soldier who lost his life defending Iran's borders.</div>
+<div class="work-listen-link"><a data-fa="گوش دهید" href="https://www.youtube.com/watch?v=M7ZKPM9ENnM" rel="noopener" target="_blank">Listen</a></div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">Concerto for Clarinet and Ensemble</div>
+<div class="meta" data-fa="۲۰۱۴ · سپتت">2014 · Septet</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="کلارینت در لا، فلوت، سازهای کوبه‌ای، ماریمبا، ویبرافون، آکاردئون، کنترباس">Clarinet in A, Flute, Percussion, Marimba, Vibraphone, Accordion, Contrabass</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۸ دقیقه">8'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="سفارش‌دهنده">Commissioned by</div><div class="val">Lemmensinstituut, Luca School of Arts</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا">Premiered</div><div class="val" data-fa="&lt;bdi&gt;Lemmensinstituut, Luca School of Arts&lt;/bdi&gt;، ۲۰۱۵، بلژیک">Lemmensinstituut, Luca School of Arts, 2015, Belgium</div></div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">In a Corner of Endurance</div>
+<div class="meta" data-fa="۲۰۱۳ · دوئت">2013 · Duet</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="پیانو، سازهای کوبه‌ای (ماریمبا، ویبرافون)">Piano, Percussion (Marimba, Vibraphone)</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۱۲ دقیقه">12'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="وضعیت">Status</div><div class="val" data-fa="بدون سفارش؛ اجرا نشده">Non-commissioned, unperformed</div></div>
+</div></div>
+</div>
+</div>
+</div>
+<div class="work-group">
+<h3 data-fa="آثار تک‌نوازی">Solo Works</h3>
+<div class="work-list">
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">The Little Sparrow, Ashi Mashi</div>
+<div class="meta" data-fa="۲۰۱۸ · تک‌نوازی هارپسیکورد">2018 · Solo Harpsichord</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="هارپسیکورد تک‌نواز">Solo Harpsichord</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۷ دقیقه">7'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="سفارش‌دهنده">Commissioned by</div><div class="val" data-fa="&lt;bdi&gt;Koninklijk Conservatorium&lt;/bdi&gt;، بلژیک">Koninklijk Conservatorium, Belgium</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا توسط">Premiered by</div><div class="val" data-fa="&lt;bdi&gt;Liselotte Sels&lt;/bdi&gt;، &lt;bdi&gt;Koninklijk Conservatorium&lt;/bdi&gt;، ۲۰۱۸">Liselotte Sels, Koninklijk Conservatorium, 2018</div></div>
+<div class="work-statement" data-fa="با الهام از قصهٔ ایرانی «گنجشکک اشی مشی».">Inspired by the Persian tale "Ashi Mashi."</div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">Miniatures</div>
+<div class="meta" data-fa="۲۰۱۴ · تک‌نوازی هارپ">2014 · Solo Harp</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="هارپ تک‌نواز">Solo Harp</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۵ دقیقه">5'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="وضعیت">Status</div><div class="val" data-fa="بدون سفارش؛ اجرا نشده">Non-commissioned, unperformed</div></div>
+<div class="work-statement" data-fa="با الهام از موسیقی کلاسیک ایرانی.">Inspired by Iranian classical music.</div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">Nothing</div>
+<div class="meta" data-fa="۲۰۱۴ · تک‌نوازی پیانو">2014 · Solo Piano</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="پیانوی تک‌نواز">Solo Piano</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۵ دقیقه">5'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="وضعیت">Status</div><div class="val" data-fa="بدون سفارش">Non-commissioned</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا توسط">Premiered by</div><div class="val" data-fa="&lt;bdi&gt;Geert Callaert&lt;/bdi&gt;، تالار رودکی، تهران، ایران، ۲۰۱۵">Geert Callaert, Roudaki Hall, Tehran, Iran, 2015</div></div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">Persian Dances</div>
+<div class="meta" data-fa="۲۰۱۳ · تک‌نوازی گیتار">2013 · Solo Guitar</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="گیتار تک‌نواز">Solo Guitar</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۹ دقیقه">9'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="سفارش‌دهنده">Commissioned by</div><div class="val">Arnaldo Freire</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا توسط">Premiered by</div><div class="val" data-fa="&lt;bdi&gt;Arnaldo Freire&lt;/bdi&gt;، دانشگاه &lt;bdi&gt;UNAM&lt;/bdi&gt;، مکزیک، ۲۰۱۳">Arnaldo Freire, UNAM University, Mexico, 2013</div></div>
+<div class="work-listen-link"><a data-fa="گوش دهید" href="https://www.youtube.com/watch?v=HT2isCH5wTM" rel="noopener" target="_blank">Listen</a></div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">Old Friend</div>
+<div class="meta" data-fa="۲۰۱۳ · تک‌نوازی پیانو">2013 · Solo Piano</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="پیانوی تک‌نواز">Solo Piano</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۷ دقیقه">7'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="وضعیت">Status</div><div class="val" data-fa="بدون سفارش">Non-commissioned</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا توسط">Premiered by</div><div class="val" data-fa="&lt;bdi&gt;Geert Callaert&lt;/bdi&gt;، &lt;bdi&gt;Lemmensinstituut, Luca School of Arts&lt;/bdi&gt;، ۲۰۱۵، بلژیک">Geert Callaert, Lemmensinstituut, Luca School of Arts, 2015, Belgium</div></div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">Persian Frames</div>
+<div class="meta" data-fa="۲۰۱۲ · تک‌نوازی پیانو">2012 · Solo Piano</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="پیانوی تک‌نواز">Solo Piano</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۴۵ دقیقه">45'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="سفارش‌دهنده">Commissioned by</div><div class="val" data-fa="جشنوارهٔ موسیقی &lt;bdi&gt;4020&lt;/bdi&gt;">4020 Music Festival</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="نخستین اجرا توسط">Premiered by</div><div class="val" data-fa="&lt;bdi&gt;Suyang Kim&lt;/bdi&gt;، جشنوارهٔ موسیقی &lt;bdi&gt;4020&lt;/bdi&gt;، &lt;bdi&gt;Brucknerhaus&lt;/bdi&gt; لینتس، اتریش، ۲۰۱۳">Suyang Kim, 4020 Music Festival, Brucknerhaus Linz, Austria, 2013</div></div>
+<div class="work-statement" data-fa="با الهام از هفت نگارهٔ مینیاتور اثر محمود فرشچیان.">Inspired by seven miniature paintings by Mahmoud Farshchian.</div>
+<div class="work-listen-link"><a data-fa="گوش دهید" href="https://soundcloud.com/mahdis-golzar-kashani/persian-frames-movement-4" rel="noopener" target="_blank">Listen</a></div>
+</div></div>
+</div>
+</div>
+</div>
+<div class="work-group">
+<h3 data-fa="آثار ارکسترال">Orchestral Works</h3>
+<div class="work-list">
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">The Firmament</div>
+<div class="meta" data-fa="۲۰۱۶ · ارکستر زهی">2016 · String Orchestra</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="ارکستر زهی">String Orchestra</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۶ دقیقه">6'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="وضعیت">Status</div><div class="val" data-fa="بدون سفارش؛ اجرا نشده">Non-commissioned, unperformed</div></div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">Battle of Zahhak and Fereydoun</div>
+<div class="meta" data-fa="۲۰۱۵ · ارکسترال">2015 · Orchestral</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="ارکستر کامل">Full Orchestra</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۸ دقیقه">8'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="وضعیت">Status</div><div class="val" data-fa="بدون سفارش؛ اجرا نشده">Non-commissioned, unperformed</div></div>
+<div class="work-statement" data-fa="برگرفته از شاهنامه: پیش از تولد فریدون، ضحاک ستمگر در خواب دید که جوانی بر او خواهد شورید و به جست‌وجوی کودک برخاست. فریدون که در نهان بر کوه البرز بالید، سپس بازگشت، از مرگ پدر آگاه شد و بر ضحاک شورید — و به پیروزی بزرگی رسید.">Drawn from the Shahnameh: before Fereydoun's birth, the tyrant Zahhak dreamed a young man would overthrow him and hunted for the child. Raised in hiding on Mount Alborz, Fereydoun later returned, learned of his father's death, and rose against Zahhak — leading to a great victory.</div>
+</div></div>
+</div>
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">A Piece for an Orchestra</div>
+<div class="meta" data-fa="۲۰۱۲ · ارکسترال">2012 · Orchestral</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="ارکستر کامل">Full Orchestra</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۱۳ دقیقه">13'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="وضعیت">Status</div><div class="val" data-fa="بدون سفارش؛ اجرا نشده">Non-commissioned, unperformed</div></div>
+</div></div>
+</div>
+</div>
+</div>
+<div class="work-group">
+<h3 data-fa="موسیقی فیلم">Film Music</h3>
+<div class="work-list">
+<div class="work-item">
+<div class="work-row" onclick="toggleWork(this)">
+<div class="title">A Report of Manaslu</div>
+<div class="meta" data-fa="۲۰۱۵ · مستند">2015 · Documentary</div>
+<div class="work-toggle">+</div>
+</div>
+<div class="work-details"><div class="work-details-inner">
+<div class="work-detail-field"><div class="lbl" data-fa="سازبندی">Instrumentation</div><div class="val" data-fa="پیانو، ویولن، ویولن‌سل، تار، سوپرانو">Piano, Violin, Cello, Taar, Soprano</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="مدت">Duration</div><div class="val" data-fa="۱۷ دقیقه">17'</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="تهیه‌کننده">Producer</div><div class="val" data-fa="احسان رسول‌اف، ۲۰۱۶">Ehsan Rasoulof, 2016</div></div>
+<div class="work-detail-field"><div class="lbl" data-fa="کارگردان">Director</div><div class="val" data-fa="رضا توفیق‌جو">Reza Tofighjoo</div></div>
+<div class="work-listen-link"><a data-fa="گوش دهید" href="https://soundcloud.com/mahdis-golzar-kashani/film-music" rel="noopener" target="_blank">Listen</a></div>
+</div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="disc-grid" id="discGrid">
+<div class="disc-card">
+<div class="disc-cover"><img alt="Sirventès album cover" src="disc_sirventes.jpg"/></div>
+<h4>Sirventès</h4>
+<div class="role" data-fa="آهنگساز — &lt;bdi&gt;And the Moses Drowned&lt;/bdi&gt;">Composer — And the Moses Drowned</div>
+<div class="label" data-fa="&lt;bdi&gt;New Focus Recordings&lt;/bdi&gt; · ۲۰۲۳">New Focus Recordings · 2023</div>
+<a class="listen" data-fa="گوش دهید" href="https://www.youtube.com/watch?v=wJ0aleJhsZU" rel="noopener" target="_blank">Listen</a>
+</div>
+<div class="disc-card">
+<div class="disc-cover"><img alt="Little Black Fish album cover" src="disc_littleblackfish.jpg"/></div>
+<h4>Little Black Fish</h4>
+<div class="role" data-fa="آهنگساز — &lt;bdi&gt;This Is Crime&lt;/bdi&gt;">Composer — This Is Crime</div>
+<div class="label" data-fa="&lt;bdi&gt;HaftCraft Records&lt;/bdi&gt; · ۲۰۱۹">HaftCraft Records · 2019</div>
+<a class="listen" data-fa="گوش دهید" href="https://soundcloud.com/haftcraftensemble/sets/little-black-fish-1" rel="noopener" target="_blank">Listen</a>
+</div>
+<div class="disc-card">
+<div class="disc-cover"><img alt="The Last Word album cover" src="disc_lastword.jpg"/></div>
+<h4>The Last Word</h4>
+<div class="role" data-fa="پیانیست">Pianist</div>
+<div class="label" data-fa="&lt;bdi&gt;PHM Record&lt;/bdi&gt; · ۲۰۱۹">PHM Record · 2019</div>
+<a class="listen" data-fa="گوش دهید" href="https://music.apple.com/ae/album/the-last-word/1457090997" rel="noopener" target="_blank">Listen</a>
+</div>
+<div class="disc-card">
+<div class="disc-cover"><img alt="Report of Manaslu poster" src="disc_manaslu.jpg"/></div>
+<h4>Report of Manaslu</h4>
+<div class="role" data-fa="آهنگساز و پیانیست (به همراه وحید طارمی)">Composer &amp; Pianist (with Vahid Taremi)</div>
+<div class="label" data-fa="استودیو اسفند · ۲۰۱۵">Esfand Studio · 2015</div>
+<a class="listen" data-fa="گوش دهید" href="https://soundcloud.com/mahdis-golzar-kashani/film-music" rel="noopener" target="_blank">Listen</a>
+</div>
+</div>
+</div>
 </section>
-
 <section id="concerts">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Concerts <span style="color:var(--muted-2);font-size:0.5em;">&amp; Press</span></h2>
-    </div>
-
-    <div class="timeline" id="timelineList">
-      <div class="t-row"><div class="t-date">Sep 2025</div><div class="t-body"><h4>Hoolan Ensemble</h4><div class="piece">World premiere — A Deep Breath Between Two Bullets</div><div class="venue">IKEA, Glasgow</div><a class="evlink" href="https://hoolanensemble.com/divided-nations" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row"><div class="t-date">Aug 2025</div><div class="t-body"><h4>Dubrovnik Summer Festival</h4><div class="piece">To the Pointer Stars — Sitkovetsky Trio</div><div class="venue">Atrij Kneževa dvora, Croatia</div><a class="evlink" href="https://www.dubrovnik-festival.hr/en/event/sitkovetsky-trio/222" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row"><div class="t-date">Aug 2025</div><div class="t-body"><h4>Edinburgh International Festival</h4><div class="piece">To the Pointer Stars — Sitkovetsky Trio</div><div class="venue">Queen's Hall, Edinburgh</div><a class="evlink" href="https://www.eif.co.uk/events/sitkovetsky-trio" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row"><div class="t-date">May 2025</div><div class="t-body"><h4>Fränkischer Sommer Festival</h4><div class="piece">World premiere — To the Pointer Stars, Sitkovetsky Trio</div><div class="venue">Rathausplatz, Nuremberg</div><a class="evlink" href="https://www.fraenkischer-sommer.de/1e590abb-c13f-143e-35e2-8e8a68c71910" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row"><div class="t-date">Mar 2025</div><div class="t-body"><h4>A Celebration of Contemporary Iranian Music</h4><div class="piece">Persian Frame No. III · Cat's Suffering</div><div class="venue">St George's, City, University of London</div><a class="evlink" href="https://www.citystgeorges.ac.uk/news-and-events/events/2025/march/celebration-of-contemporary-iranian-music" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Sep 2024</div><div class="t-body"><h4>Sonic Sculptures 3: Playground of Sound</h4><div class="piece">Faghan · The Little Black Fish · Flight of a Captive</div><div class="venue">Primary, Nottingham, UK</div><a class="evlink" href="https://rorschachaudio.com/2024/09/12/electromagnetic-sound-art-nottingham/" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Oct 2023</div><div class="t-body"><h4>Oxford International Song Festival</h4><div class="piece">Premiere of The Phoenix</div><div class="venue">Holywell Music Room, Oxford, UK</div><a class="evlink" href="https://oxfordsong.org/events/the-phoenix" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">May 2023</div><div class="t-body"><h4>Radio 3 BBC Lunchtime Concert</h4><div class="piece">Heart Snatcher</div><div class="venue">St Mary's Church, London, UK</div><a class="evlink" href="https://www.bbc.co.uk/programmes/m001m5bj" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">May 2023</div><div class="t-body"><h4>Hay Festival</h4><div class="piece">Heart Snatcher</div><div class="venue">St Mary's Church, London, UK</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Sep 2022</div><div class="t-body"><h4>Sipa Festival</h4><div class="piece">Leily</div><div class="venue">Online Stream, Jakarta, Indonesia</div><a class="evlink" href="https://youtu.be/Dnk99rzWD8Y?si=kr4sSrTGzRjNK9zC" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Nov 2020</div><div class="t-body"><h4>Oxford International Song Festival</h4><div class="piece">Heart Snatcher</div><div class="venue">Online stream, Oxford, UK</div><a class="evlink" href="https://oxfordsong.org/song/heart-snatcher" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Aug 2020</div><div class="t-body"><h4>Federation Bells</h4><div class="piece">Isfahan</div><div class="venue">Melbourne, Australia</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Dec 2019</div><div class="t-body"><h4>Glasperlenspiel Festival — HaftCraft Ensemble</h4><div class="piece">This Is Crime · The Little Black Fish</div><div class="venue">St John's Church, Tartu, Estonia</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Aug 2019</div><div class="t-body"><h4>Goethe and Hafez: 200 Years of West-Eastern Divan</h4><div class="piece">Heart Snatcher</div><div class="venue">Hospitalhof Stuttgart, Germany</div><a class="evlink" href="http://divan-of-song.com/event/goethe-and-hafez-celebrating-200-years-of-west-eastern-divan/" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Mar 2019</div><div class="t-body"><h4>Hypercube Ensemble / IFCA</h4><div class="piece">Heaven Has No Other Prayer Niche but Love</div><div class="venue">Roulette, Brooklyn, New York</div><a class="evlink" href="https://roulette.org/assets/040319_IFCAandHypercube_PreviewFeature.pdf" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Mar 2019</div><div class="t-body"><h4>Hypercube Ensemble / IFCA</h4><div class="piece">Heaven Has No Other Prayer Niche but Love</div><div class="venue">Kennedy Center, Washington DC</div><a class="evlink" href="https://www.hypercubemusic.org/events-1.html" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Oct 2018</div><div class="t-body"><h4>Babylon Orchestra</h4><div class="piece">Chasing the Wind</div><div class="venue">HAU1, Berlin, Germany</div><a class="evlink" href="https://www.hebbel-am-ufer.de/en/programme/pdetail/babylon-orchestra" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Oct 2018</div><div class="t-body"><h4>Emruze</h4><div class="piece">The Little Sparrow, Ashi Mashi</div><div class="venue">Koninklijk Conservatorium, Antwerp, Belgium</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Oct 2018</div><div class="t-body"><h4>HaftCraft Ensemble</h4><div class="piece">This Is Crime · The Little Black Fish</div><div class="venue">Wallonie Festival, La Louvière, Belgium</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Apr 2018</div><div class="t-body"><h4>Hermes Ensemble</h4><div class="piece">Fight &amp; Feast</div><div class="venue">Concertstudio Kortrijk, Belgium</div><a class="evlink" href="https://hermesensemble.be/en/productions/emruz/" target="_blank" rel="noopener">Event Details</a> <a class="evlink" href="https://creationmusicale.be/fr/agenda/emruz-jean-luc-fafchamps" target="_blank" rel="noopener">More</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Apr 2018</div><div class="t-body"><h4>Hermes Ensemble</h4><div class="piece">Fight &amp; Feast</div><div class="venue">CdeSingel, Antwerp, Belgium</div><a class="evlink" href="https://hermesensemble.be/en/productions/emruz/" target="_blank" rel="noopener">Event Details</a> <a class="evlink" href="https://creationmusicale.be/fr/agenda/emruz-jean-luc-fafchamps" target="_blank" rel="noopener">More</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Apr 2018</div><div class="t-body"><h4>Hermes Ensemble</h4><div class="piece">Fight &amp; Feast</div><div class="venue">Het Kanaal, Wijnegem, Belgium</div><a class="evlink" href="https://hermesensemble.be/en/productions/emruz/" target="_blank" rel="noopener">Event Details</a> <a class="evlink" href="https://creationmusicale.be/fr/agenda/emruz-jean-luc-fafchamps" target="_blank" rel="noopener">More</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Apr 2018</div><div class="t-body"><h4>IFCA — Iranian Female Composers Association</h4><div class="piece">And the Moses Drowned</div><div class="venue">National Sawdust, New York, USA</div><a class="evlink" href="https://newyorkmusicdaily.wordpress.com/tag/live-music-new-york-april/" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Apr 2018</div><div class="t-body"><h4>HaftCraft Ensemble — China Tour</h4><div class="piece">This Is Crime · The Little Black Fish</div><div class="venue">Dubbelfagot, China</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Mar 2018</div><div class="t-body"><h4>The Newport String Project</h4><div class="piece">Faghan</div><div class="venue">Newport Art Museum, Newport, USA</div><a class="evlink" href="https://www.newportstringproject.org/blog/5w6al7w6jrhdmzmnyk5zaesr5mfz5h" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Oct 2017</div><div class="t-body"><h4>HaftCraft Ensemble</h4><div class="piece">This Is Crime · The Little Black Fish</div><div class="venue">Amuz Music Center, Antwerp, Belgium</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Oct 2017</div><div class="t-body"><h4>Heidelberg Music Festival</h4><div class="piece">And the Moses Drowned</div><div class="venue">Heidelberg, Germany</div><a class="evlink" href="https://www.heidelberger-fruehling.de/wp-content/uploads/2017/10/HDF_PB2018_200x270_170907_RZ_Ansicht_40dpi_minimum.pdf" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Oct 2017</div><div class="t-body"><h4>Heidelberg Music Festival</h4><div class="piece">Heart Snatcher</div><div class="venue">Heidelberg, Germany</div><a class="evlink" href="https://www.heidelberger-fruehling.de/wp-content/uploads/2017/10/HDF_PB2018_200x270_170907_RZ_Ansicht_40dpi_minimum.pdf" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Apr 2017</div><div class="t-body"><h4>HaftCraft Ensemble</h4><div class="piece">This Is Crime · The Little Black Fish</div><div class="venue">Bozar Centre for Fine Arts, Brussels, Belgium</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Apr 2017</div><div class="t-body"><h4>HaftCraft Ensemble</h4><div class="piece">This Is Crime · The Little Black Fish</div><div class="venue">Brosella, Brussels, Belgium</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Mar 2017</div><div class="t-body"><h4>Hinter dem Horizont</h4><div class="piece">Persian Dances · Flight of a Captive</div><div class="venue">Fanny Hensel Saal, MDW University, Austria</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Apr 2016</div><div class="t-body"><h4>Contemporary Music Festival</h4><div class="piece">Flight of a Captive · World Creation</div><div class="venue">Roudaki Concert Hall, Tehran, Iran</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">May 2014</div><div class="t-body"><h4>Solo Guitar Recital</h4><div class="piece">Persian Dances</div><div class="venue">UNAM University, Mexico</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Apr 2014</div><div class="t-body"><h4>Yogyakarta Contemporary Music Festival</h4><div class="piece">Faghan</div><div class="venue">Yogyakarta, Indonesia</div><a class="evlink" href="https://ainolnaim.wordpress.com/wp-content/uploads/2014/11/jadwal-konser-full-eng1.pdf" target="_blank" rel="noopener">Event Details</a></div></div>
-      <div class="t-row collapsed"><div class="t-date">Apr 2014</div><div class="t-body"><h4>NOB Ensemble</h4><div class="piece">The Little Black Fish</div><div class="venue">Brussels, Belgium</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Mar 2014</div><div class="t-body"><h4>International Women's Day</h4><div class="piece">String Quartet No. 1</div><div class="venue">Austria Embassy (OKF), Tehran, Iran</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Mar 2014</div><div class="t-body"><h4>Concert</h4><div class="piece">Concerto for Clarinet · Persian Frame · Old Friend</div><div class="venue">Campus Lemmensinstituut, LUCA Brussels, Belgium</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Mar 2014</div><div class="t-body"><h4>Piano Recital</h4><div class="piece">As pianist</div><div class="venue">Khaje Nasiroddin-e Toosi University, Tehran, Iran</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Oct 2013</div><div class="t-body"><h4>3rd Festival of Classical to Contemporary Music</h4><div class="piece">As pianist</div><div class="venue">Tehran University, Avini Hall, Iran</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">2010</div><div class="t-body"><h4>2nd Festival of Classical to Contemporary Music</h4><div class="piece">As pianist</div><div class="venue">Roudaki Hall, Tehran, Iran</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">2010</div><div class="t-body"><h4>Vahdat Choir Ensemble</h4><div class="piece">As pianist</div><div class="venue">Roudaki Hall, Tehran, Iran</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Oct 2009</div><div class="t-body"><h4>Piano Recital</h4><div class="piece">As pianist</div><div class="venue">Niavaran Hall, Tehran, Iran</div></div></div>
-      <div class="t-row collapsed"><div class="t-date">Dec 2007</div><div class="t-body"><h4>The First Festival of Classical to Contemporary Music</h4><div class="piece">As pianist</div><div class="venue">Roudaki Hall, Tehran, Iran</div></div></div>
-    </div>
-
-    <div class="show-more-wrap">
-      <button class="btn" id="showMoreBtn" onclick="toggleTimeline()">Show Earlier Performances</button>
-    </div>
-
-    <div class="about-divider" id="press" style="margin-top:90px;scroll-margin-top:90px;"><div class="line"></div><span>Press</span><div class="line"></div></div>
-
-    <div class="press-list" id="pressList">
-      <div class="press-item">
-        <div class="src">music/Maker Podcast with Tyler Kline · October 2024</div>
-        <p>A conversation on musical imagination and artistic responsibility, episode 26.</p>
-        <a href="https://mahdisgolzarkashani.com/podcast" target="_blank" rel="noopener">Listen</a>
-      </div>
-      <div class="press-item">
-        <div class="src">Music Web International · December 2023</div>
-        <p>Reviewing <em>And the Moses Drowned</em>, Glyn Pursglove described the string quartet — dedicated to children lost in the Syrian war — as a deeply affecting work, calling it a memorable piece both for its compositional skill and its emotional weight.</p>
-        <a href="https://musicwebinternational.com/2023/12/sirventes-chamber-music-new-focus/" target="_blank" rel="noopener">Read More</a>
-      </div>
-      <div class="press-item">
-        <div class="src">Church Times · November 2023</div>
-        <p>Roderic Dunnett singled out <em>The Phoenix</em> at the Oxford International Song Festival, noting how the piece set Persian poetry within a distinctly Persian sound world — shurangiz alongside cello — for a haunting effect.</p>
-        <a href="https://www.churchtimes.co.uk/articles/2023/10-november/books-arts/music/music-review-oxford-international-song-festival-the-phoenix" target="_blank" rel="noopener">Read More</a>
-      </div>
-      <div class="press-item">
-        <div class="src">Opera Today · October 2023</div>
-        <p>Claire Seymour previewed <em>The Phoenix</em>, a song cycle inspired by Beethoven's <em>An die ferne Geliebte</em> setting Hafez, Rumi, and Saadi, noting its blend of European and Iranian classical traditions with improvisation on traditional Persian instruments.</p>
-        <a href="https://operatoday.com/2023/10/the-glass-eye-hugh-cutting-sings-a-new-song-cycle-by-alex-ho-at-the-oxford-international-song-festival/" target="_blank" rel="noopener">Read More</a>
-      </div>
-      <div class="press-item">
-        <div class="src">I Care If You Listen · April 2023</div>
-        <p>Sofia Rocha highlighted <em>And the Moses Drowned</em> as the opening track of the IFCA album, praising its shift from grief-stricken opening chords into a searching, rhythmically vigorous climax.</p>
-        <a href="https://icareifyoulisten.com/2023/04/new-album-iranian-female-composers-association-brings-light-distinguished-middle-eastern-voices/" target="_blank" rel="noopener">Read More</a>
-      </div>
-    </div>
-
-  </div>
+<div class="wrap">
+<div class="section-head">
+<h2 data-fa='اجراها &lt;span style="color:var(--muted-2);font-size:0.5em;"&gt;و بازتاب رسانه‌ای&lt;/span&gt;'>Concerts <span style="color:var(--muted-2);font-size:0.5em;">&amp; Press</span></h2>
+</div>
+<div class="timeline" id="timelineList">
+<div class="t-row"><div class="t-date" data-fa="۲۳ اکتبر ۲۰۲۶">23 Oct 2026</div><div class="t-body"><h4>Hoolan Ensemble</h4><div class="piece" data-fa="همکاری و اجرای کنسرت">Collaboration concert</div><div class="venue" data-fa="گلاسگو، اسکاتلند">Glasgow, Scotland</div></div></div>
+<div class="t-row"><div class="t-date" data-fa="۲۷ سپتامبر ۲۰۲۶">27 Sep 2026</div><div class="t-body"><h4 data-fa="رسیتال پیانوی تک‌نواز">Solo Piano Recital</h4><div class="piece" data-fa="آثاری از آهنگسازان معاصر">Works by contemporary composers</div><div class="venue" data-fa="منچستر، بریتانیا">Manchester, UK</div></div></div>
+<div class="t-row"><div class="t-date" data-fa="ژوئن تا اوت ۲۰۲۶">Jun – Aug 2026</div><div class="t-body"><h4>Duo Amnis</h4><div class="piece" data-fa="همکاری با دوئت برزیلی &lt;bdi&gt;Duo Amnis&lt;/bdi&gt; — اجراها در ۱۷ ژوئن، ۱۴ اوت و ۲۲ اوت">Collaboration with the Brazilian duo Duo Amnis — performances on 17 June, 14 August and 22 August</div><div class="venue" data-fa="&lt;bdi&gt;Clínica de Artes de São Pedro da Serra&lt;/bdi&gt;، &lt;bdi&gt;Nova Friburgo&lt;/bdi&gt;، برزیل">Clínica de Artes de São Pedro da Serra, Nova Friburgo, Brazil</div></div></div>
+<div class="t-row"><div class="t-date" data-fa="سپتامبر ۲۰۲۵">Sep 2025</div><div class="t-body"><h4>Hoolan Ensemble</h4><div class="piece" data-fa="نخستین اجرای جهانی — &lt;bdi&gt;A Deep Breath Between Two Bullets&lt;/bdi&gt;">World premiere — A Deep Breath Between Two Bullets</div><div class="venue" data-fa="&lt;bdi&gt;IKEA&lt;/bdi&gt;، گلاسگو">IKEA, Glasgow</div><a class="evlink" data-fa="جزئیات رویداد" href="https://hoolanensemble.com/divided-nations" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row"><div class="t-date" data-fa="اوت ۲۰۲۵">Aug 2025</div><div class="t-body"><h4 data-fa="جشنوارهٔ تابستانی دوبرونیک">Dubrovnik Summer Festival</h4><div class="piece">To the Pointer Stars — Sitkovetsky Trio</div><div class="venue" data-fa="&lt;bdi&gt;Atrij Kneževa dvora&lt;/bdi&gt;، کرواسی">Atrij Kneževa dvora, Croatia</div><a class="evlink" data-fa="جزئیات رویداد" href="https://www.dubrovnik-festival.hr/en/event/sitkovetsky-trio/222" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row"><div class="t-date" data-fa="اوت ۲۰۲۵">Aug 2025</div><div class="t-body"><h4 data-fa="جشنوارهٔ بین‌المللی ادینبورگ">Edinburgh International Festival</h4><div class="piece">To the Pointer Stars — Sitkovetsky Trio</div><div class="venue" data-fa="&lt;bdi&gt;Queen's Hall&lt;/bdi&gt;، ادینبورگ">Queen's Hall, Edinburgh</div><a class="evlink" data-fa="جزئیات رویداد" href="https://www.eif.co.uk/events/sitkovetsky-trio" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row"><div class="t-date" data-fa="مه ۲۰۲۵">May 2025</div><div class="t-body"><h4 data-fa="جشنوارهٔ &lt;bdi&gt;Fränkischer Sommer&lt;/bdi&gt;">Fränkischer Sommer Festival</h4><div class="piece" data-fa="نخستین اجرای جهانی — &lt;bdi&gt;To the Pointer Stars&lt;/bdi&gt;، &lt;bdi&gt;Sitkovetsky Trio&lt;/bdi&gt;">World premiere — To the Pointer Stars, Sitkovetsky Trio</div><div class="venue" data-fa="&lt;bdi&gt;Rathausplatz&lt;/bdi&gt;، نورنبرگ">Rathausplatz, Nuremberg</div><a class="evlink" data-fa="جزئیات رویداد" href="https://www.fraenkischer-sommer.de/1e590abb-c13f-143e-35e2-8e8a68c71910" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row"><div class="t-date" data-fa="مارس ۲۰۲۵">Mar 2025</div><div class="t-body"><h4 data-fa="جشنی برای موسیقی معاصر ایران">A Celebration of Contemporary Iranian Music</h4><div class="piece">Persian Frame No. III · Cat's Suffering</div><div class="venue" data-fa="&lt;bdi&gt;St George's&lt;/bdi&gt;، &lt;bdi&gt;City, University of London&lt;/bdi&gt;">St George's, City, University of London</div><a class="evlink" data-fa="جزئیات رویداد" href="https://www.citystgeorges.ac.uk/news-and-events/events/2025/march/celebration-of-contemporary-iranian-music" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="سپتامبر ۲۰۲۴">Sep 2024</div><div class="t-body"><h4>Sonic Sculptures 3: Playground of Sound</h4><div class="piece">Faghan · The Little Black Fish · Flight of a Captive</div><div class="venue" data-fa="&lt;bdi&gt;Primary&lt;/bdi&gt;، ناتینگهام، بریتانیا">Primary, Nottingham, UK</div><a class="evlink" data-fa="جزئیات رویداد" href="https://rorschachaudio.com/2024/09/12/electromagnetic-sound-art-nottingham/" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="اکتبر ۲۰۲۳">Oct 2023</div><div class="t-body"><h4 data-fa="جشنوارهٔ بین‌المللی آواز آکسفورد">Oxford International Song Festival</h4><div class="piece" data-fa="نخستین اجرای &lt;bdi&gt;The Phoenix&lt;/bdi&gt;">Premiere of The Phoenix</div><div class="venue" data-fa="&lt;bdi&gt;Holywell Music Room&lt;/bdi&gt;، آکسفورد، بریتانیا">Holywell Music Room, Oxford, UK</div><a class="evlink" data-fa="جزئیات رویداد" href="https://oxfordsong.org/events/the-phoenix" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="مه ۲۰۲۳">May 2023</div><div class="t-body"><h4 data-fa="کنسرت ظهرگاهی رادیو ۳ بی‌بی‌سی">Radio 3 BBC Lunchtime Concert</h4><div class="piece">Heart Snatcher</div><div class="venue" data-fa="کلیسای &lt;bdi&gt;St Mary's&lt;/bdi&gt;، لندن، بریتانیا">St Mary's Church, London, UK</div><a class="evlink" data-fa="جزئیات رویداد" href="https://www.bbc.co.uk/programmes/m001m5bj" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="مه ۲۰۲۳">May 2023</div><div class="t-body"><h4 data-fa="جشنوارهٔ &lt;bdi&gt;Hay&lt;/bdi&gt;">Hay Festival</h4><div class="piece">Heart Snatcher</div><div class="venue" data-fa="کلیسای &lt;bdi&gt;St Mary's&lt;/bdi&gt;، لندن، بریتانیا">St Mary's Church, London, UK</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="سپتامبر ۲۰۲۲">Sep 2022</div><div class="t-body"><h4 data-fa="جشنوارهٔ &lt;bdi&gt;Sipa&lt;/bdi&gt;">Sipa Festival</h4><div class="piece">Leily</div><div class="venue" data-fa="پخش برخط، جاکارتا، اندونزی">Online Stream, Jakarta, Indonesia</div><a class="evlink" data-fa="جزئیات رویداد" href="https://youtu.be/Dnk99rzWD8Y?si=kr4sSrTGzRjNK9zC" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="نوامبر ۲۰۲۰">Nov 2020</div><div class="t-body"><h4 data-fa="جشنوارهٔ بین‌المللی آواز آکسفورد">Oxford International Song Festival</h4><div class="piece">Heart Snatcher</div><div class="venue" data-fa="پخش برخط، آکسفورد، بریتانیا">Online stream, Oxford, UK</div><a class="evlink" data-fa="جزئیات رویداد" href="https://oxfordsong.org/song/heart-snatcher" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="اوت ۲۰۲۰">Aug 2020</div><div class="t-body"><h4>Federation Bells</h4><div class="piece">Isfahan</div><div class="venue" data-fa="ملبورن، استرالیا">Melbourne, Australia</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="دسامبر ۲۰۱۹">Dec 2019</div><div class="t-body"><h4 data-fa="جشنوارهٔ &lt;bdi&gt;Glasperlenspiel&lt;/bdi&gt; — &lt;bdi&gt;HaftCraft Ensemble&lt;/bdi&gt;">Glasperlenspiel Festival — HaftCraft Ensemble</h4><div class="piece">This Is Crime · The Little Black Fish</div><div class="venue" data-fa="کلیسای &lt;bdi&gt;St John's&lt;/bdi&gt;، تارتو، استونی">St John's Church, Tartu, Estonia</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="اوت ۲۰۱۹">Aug 2019</div><div class="t-body"><h4 data-fa="گوته و حافظ: دویست سال «دیوان غربی‌شرقی»">Goethe and Hafez: 200 Years of West-Eastern Divan</h4><div class="piece">Heart Snatcher</div><div class="venue" data-fa="&lt;bdi&gt;Hospitalhof&lt;/bdi&gt; اشتوتگارت، آلمان">Hospitalhof Stuttgart, Germany</div><a class="evlink" data-fa="جزئیات رویداد" href="http://divan-of-song.com/event/goethe-and-hafez-celebrating-200-years-of-west-eastern-divan/" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="مارس ۲۰۱۹">Mar 2019</div><div class="t-body"><h4>Hypercube Ensemble / IFCA</h4><div class="piece">Heaven Has No Other Prayer Niche but Love</div><div class="venue" data-fa="&lt;bdi&gt;Roulette&lt;/bdi&gt;، بروکلین، نیویورک">Roulette, Brooklyn, New York</div><a class="evlink" data-fa="جزئیات رویداد" href="https://roulette.org/assets/040319_IFCAandHypercube_PreviewFeature.pdf" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="مارس ۲۰۱۹">Mar 2019</div><div class="t-body"><h4>Hypercube Ensemble / IFCA</h4><div class="piece">Heaven Has No Other Prayer Niche but Love</div><div class="venue" data-fa="مرکز کندی، واشینگتن دی‌سی">Kennedy Center, Washington DC</div><a class="evlink" data-fa="جزئیات رویداد" href="https://www.hypercubemusic.org/events-1.html" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="اکتبر ۲۰۱۸">Oct 2018</div><div class="t-body"><h4>Babylon Orchestra</h4><div class="piece">Chasing the Wind</div><div class="venue" data-fa="&lt;bdi&gt;HAU1&lt;/bdi&gt;، برلین، آلمان">HAU1, Berlin, Germany</div><a class="evlink" data-fa="جزئیات رویداد" href="https://www.hebbel-am-ufer.de/en/programme/pdetail/babylon-orchestra" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="اکتبر ۲۰۱۸">Oct 2018</div><div class="t-body"><h4>Emruze</h4><div class="piece">The Little Sparrow, Ashi Mashi</div><div class="venue" data-fa="&lt;bdi&gt;Koninklijk Conservatorium&lt;/bdi&gt;، آنتورپ، بلژیک">Koninklijk Conservatorium, Antwerp, Belgium</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="اکتبر ۲۰۱۸">Oct 2018</div><div class="t-body"><h4>HaftCraft Ensemble</h4><div class="piece">This Is Crime · The Little Black Fish</div><div class="venue" data-fa="جشنوارهٔ &lt;bdi&gt;Wallonie&lt;/bdi&gt;، &lt;bdi&gt;La Louvière&lt;/bdi&gt;، بلژیک">Wallonie Festival, La Louvière, Belgium</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="آوریل ۲۰۱۸">Apr 2018</div><div class="t-body"><h4>Hermes Ensemble</h4><div class="piece">Fight &amp; Feast</div><div class="venue" data-fa="&lt;bdi&gt;Concertstudio Kortrijk&lt;/bdi&gt;، بلژیک">Concertstudio Kortrijk, Belgium</div><a class="evlink" data-fa="جزئیات رویداد" href="https://hermesensemble.be/en/productions/emruz/" rel="noopener" target="_blank">Event Details</a> <a class="evlink" data-fa="بیشتر" href="https://creationmusicale.be/fr/agenda/emruz-jean-luc-fafchamps" rel="noopener" target="_blank">More</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="آوریل ۲۰۱۸">Apr 2018</div><div class="t-body"><h4>Hermes Ensemble</h4><div class="piece">Fight &amp; Feast</div><div class="venue" data-fa="&lt;bdi&gt;CdeSingel&lt;/bdi&gt;، آنتورپ، بلژیک">CdeSingel, Antwerp, Belgium</div><a class="evlink" data-fa="جزئیات رویداد" href="https://hermesensemble.be/en/productions/emruz/" rel="noopener" target="_blank">Event Details</a> <a class="evlink" data-fa="بیشتر" href="https://creationmusicale.be/fr/agenda/emruz-jean-luc-fafchamps" rel="noopener" target="_blank">More</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="آوریل ۲۰۱۸">Apr 2018</div><div class="t-body"><h4>Hermes Ensemble</h4><div class="piece">Fight &amp; Feast</div><div class="venue" data-fa="&lt;bdi&gt;Het Kanaal&lt;/bdi&gt;، &lt;bdi&gt;Wijnegem&lt;/bdi&gt;، بلژیک">Het Kanaal, Wijnegem, Belgium</div><a class="evlink" data-fa="جزئیات رویداد" href="https://hermesensemble.be/en/productions/emruz/" rel="noopener" target="_blank">Event Details</a> <a class="evlink" data-fa="بیشتر" href="https://creationmusicale.be/fr/agenda/emruz-jean-luc-fafchamps" rel="noopener" target="_blank">More</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="آوریل ۲۰۱۸">Apr 2018</div><div class="t-body"><h4 data-fa="&lt;bdi&gt;IFCA&lt;/bdi&gt; — انجمن آهنگسازان زن ایرانی">IFCA — Iranian Female Composers Association</h4><div class="piece">And the Moses Drowned</div><div class="venue" data-fa="&lt;bdi&gt;National Sawdust&lt;/bdi&gt;، نیویورک، ایالات متحده">National Sawdust, New York, USA</div><a class="evlink" data-fa="جزئیات رویداد" href="https://newyorkmusicdaily.wordpress.com/tag/live-music-new-york-april/" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="آوریل ۲۰۱۸">Apr 2018</div><div class="t-body"><h4 data-fa="&lt;bdi&gt;HaftCraft Ensemble&lt;/bdi&gt; — تور چین">HaftCraft Ensemble — China Tour</h4><div class="piece">This Is Crime · The Little Black Fish</div><div class="venue" data-fa="&lt;bdi&gt;Dubbelfagot&lt;/bdi&gt;، چین">Dubbelfagot, China</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="مارس ۲۰۱۸">Mar 2018</div><div class="t-body"><h4>The Newport String Project</h4><div class="piece">Faghan</div><div class="venue" data-fa="&lt;bdi&gt;Newport Art Museum&lt;/bdi&gt;، نیوپورت، ایالات متحده">Newport Art Museum, Newport, USA</div><a class="evlink" data-fa="جزئیات رویداد" href="https://www.newportstringproject.org/blog/5w6al7w6jrhdmzmnyk5zaesr5mfz5h" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="اکتبر ۲۰۱۷">Oct 2017</div><div class="t-body"><h4>HaftCraft Ensemble</h4><div class="piece">This Is Crime · The Little Black Fish</div><div class="venue" data-fa="&lt;bdi&gt;Amuz Music Center&lt;/bdi&gt;، آنتورپ، بلژیک">Amuz Music Center, Antwerp, Belgium</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="اکتبر ۲۰۱۷">Oct 2017</div><div class="t-body"><h4 data-fa="جشنوارهٔ موسیقی هایدلبرگ">Heidelberg Music Festival</h4><div class="piece">And the Moses Drowned</div><div class="venue" data-fa="هایدلبرگ، آلمان">Heidelberg, Germany</div><a class="evlink" data-fa="جزئیات رویداد" href="https://www.heidelberger-fruehling.de/wp-content/uploads/2017/10/HDF_PB2018_200x270_170907_RZ_Ansicht_40dpi_minimum.pdf" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="اکتبر ۲۰۱۷">Oct 2017</div><div class="t-body"><h4 data-fa="جشنوارهٔ موسیقی هایدلبرگ">Heidelberg Music Festival</h4><div class="piece">Heart Snatcher</div><div class="venue" data-fa="هایدلبرگ، آلمان">Heidelberg, Germany</div><a class="evlink" data-fa="جزئیات رویداد" href="https://www.heidelberger-fruehling.de/wp-content/uploads/2017/10/HDF_PB2018_200x270_170907_RZ_Ansicht_40dpi_minimum.pdf" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="آوریل ۲۰۱۷">Apr 2017</div><div class="t-body"><h4>HaftCraft Ensemble</h4><div class="piece">This Is Crime · The Little Black Fish</div><div class="venue" data-fa="مرکز هنرهای زیبای &lt;bdi&gt;Bozar&lt;/bdi&gt;، بروکسل، بلژیک">Bozar Centre for Fine Arts, Brussels, Belgium</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="آوریل ۲۰۱۷">Apr 2017</div><div class="t-body"><h4>HaftCraft Ensemble</h4><div class="piece">This Is Crime · The Little Black Fish</div><div class="venue" data-fa="&lt;bdi&gt;Brosella&lt;/bdi&gt;، بروکسل، بلژیک">Brosella, Brussels, Belgium</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="مارس ۲۰۱۷">Mar 2017</div><div class="t-body"><h4>Hinter dem Horizont</h4><div class="piece">Persian Dances · Flight of a Captive</div><div class="venue" data-fa="&lt;bdi&gt;Fanny Hensel Saal&lt;/bdi&gt;، دانشگاه &lt;bdi&gt;MDW&lt;/bdi&gt;، اتریش">Fanny Hensel Saal, MDW University, Austria</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="آوریل ۲۰۱۶">Apr 2016</div><div class="t-body"><h4 data-fa="جشنوارهٔ موسیقی معاصر">Contemporary Music Festival</h4><div class="piece" data-fa="&lt;bdi&gt;Flight of a Captive&lt;/bdi&gt; · اجرای نخست جهانی">Flight of a Captive · World Creation</div><div class="venue" data-fa="تالار رودکی، تهران، ایران">Roudaki Concert Hall, Tehran, Iran</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="مه ۲۰۱۴">May 2014</div><div class="t-body"><h4 data-fa="رسیتال گیتار تک‌نواز">Solo Guitar Recital</h4><div class="piece">Persian Dances</div><div class="venue" data-fa="دانشگاه &lt;bdi&gt;UNAM&lt;/bdi&gt;، مکزیک">UNAM University, Mexico</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="آوریل ۲۰۱۴">Apr 2014</div><div class="t-body"><h4 data-fa="جشنوارهٔ موسیقی معاصر یوگیاکارتا">Yogyakarta Contemporary Music Festival</h4><div class="piece">Faghan</div><div class="venue" data-fa="یوگیاکارتا، اندونزی">Yogyakarta, Indonesia</div><a class="evlink" data-fa="جزئیات رویداد" href="https://ainolnaim.wordpress.com/wp-content/uploads/2014/11/jadwal-konser-full-eng1.pdf" rel="noopener" target="_blank">Event Details</a></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="آوریل ۲۰۱۴">Apr 2014</div><div class="t-body"><h4>NOB Ensemble</h4><div class="piece">The Little Black Fish</div><div class="venue" data-fa="بروکسل، بلژیک">Brussels, Belgium</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="مارس ۲۰۱۴">Mar 2014</div><div class="t-body"><h4 data-fa="روز جهانی زن">International Women's Day</h4><div class="piece" data-fa="کوارتت زهی شمارهٔ ۱">String Quartet No. 1</div><div class="venue" data-fa="سفارت اتریش (&lt;bdi&gt;OKF&lt;/bdi&gt;)، تهران، ایران">Austria Embassy (OKF), Tehran, Iran</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="مارس ۲۰۱۴">Mar 2014</div><div class="t-body"><h4 data-fa="کنسرت">Concert</h4><div class="piece">Concerto for Clarinet · Persian Frame · Old Friend</div><div class="venue" data-fa="پردیس &lt;bdi&gt;Lemmensinstituut&lt;/bdi&gt;، &lt;bdi&gt;LUCA&lt;/bdi&gt; بروکسل، بلژیک">Campus Lemmensinstituut, LUCA Brussels, Belgium</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="مارس ۲۰۱۴">Mar 2014</div><div class="t-body"><h4 data-fa="رسیتال پیانو">Piano Recital</h4><div class="piece" data-fa="در مقام پیانیست">As pianist</div><div class="venue" data-fa="دانشگاه خواجه نصیرالدین طوسی، تهران، ایران">Khaje Nasiroddin-e Toosi University, Tehran, Iran</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="اکتبر ۲۰۱۳">Oct 2013</div><div class="t-body"><h4 data-fa="سومین جشنوارهٔ موسیقی از کلاسیک تا معاصر">3rd Festival of Classical to Contemporary Music</h4><div class="piece" data-fa="در مقام پیانیست">As pianist</div><div class="venue" data-fa="دانشگاه تهران، تالار آوینی، ایران">Tehran University, Avini Hall, Iran</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="۲۰۱۰">2010</div><div class="t-body"><h4 data-fa="دومین جشنوارهٔ موسیقی از کلاسیک تا معاصر">2nd Festival of Classical to Contemporary Music</h4><div class="piece" data-fa="در مقام پیانیست">As pianist</div><div class="venue" data-fa="تالار رودکی، تهران، ایران">Roudaki Hall, Tehran, Iran</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="۲۰۱۰">2010</div><div class="t-body"><h4 data-fa="گروه کُر وحدت">Vahdat Choir Ensemble</h4><div class="piece" data-fa="در مقام پیانیست">As pianist</div><div class="venue" data-fa="تالار رودکی، تهران، ایران">Roudaki Hall, Tehran, Iran</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="اکتبر ۲۰۰۹">Oct 2009</div><div class="t-body"><h4 data-fa="رسیتال پیانو">Piano Recital</h4><div class="piece" data-fa="در مقام پیانیست">As pianist</div><div class="venue" data-fa="تالار نیاوران، تهران، ایران">Niavaran Hall, Tehran, Iran</div></div></div>
+<div class="t-row collapsed"><div class="t-date" data-fa="دسامبر ۲۰۰۷">Dec 2007</div><div class="t-body"><h4 data-fa="نخستین جشنوارهٔ موسیقی از کلاسیک تا معاصر">The First Festival of Classical to Contemporary Music</h4><div class="piece" data-fa="در مقام پیانیست">As pianist</div><div class="venue" data-fa="تالار رودکی، تهران، ایران">Roudaki Hall, Tehran, Iran</div></div></div>
+</div>
+<div class="show-more-wrap">
+<button class="btn" id="showMoreBtn" onclick="toggleTimeline()">Show Earlier Performances</button>
+</div>
+<div class="about-divider" id="press" style="margin-top:90px;scroll-margin-top:90px;"><div class="line"></div><span data-fa="رسانه">Press</span><div class="line"></div></div>
+<div class="press-list" id="pressList">
+<div class="press-item">
+<div class="src" data-fa="پادکست &lt;bdi&gt;music/Maker&lt;/bdi&gt; با &lt;bdi&gt;Tyler Kline&lt;/bdi&gt; · اکتبر ۲۰۲۴">music/Maker Podcast with Tyler Kline · October 2024</div>
+<p data-fa="گفت‌وگویی دربارهٔ تخیل موسیقایی و مسئولیت هنری، قسمت ۲۶.">A conversation on musical imagination and artistic responsibility, episode 26.</p>
+<a data-fa="گوش دهید" href="https://mahdisgolzarkashani.com/podcast" rel="noopener" target="_blank">Listen</a>
+</div>
+<div class="press-item">
+<div class="src" data-fa="&lt;bdi&gt;Music Web International&lt;/bdi&gt; · دسامبر ۲۰۲۳">Music Web International · December 2023</div>
+<p data-fa="&lt;bdi&gt;Glyn Pursglove&lt;/bdi&gt; در نقد &lt;em&gt;&lt;bdi&gt;And the Moses Drowned&lt;/bdi&gt;&lt;/em&gt;، این کوارتت زهی — که به کودکان جان‌باخته در جنگ سوریه تقدیم شده — را اثری عمیقاً تأثیرگذار توصیف کرد و آن را قطعه‌ای ماندگار خواند، هم به‌سبب مهارت آهنگسازی و هم به‌سبب بار عاطفی‌اش.">Reviewing <em>And the Moses Drowned</em>, Glyn Pursglove described the string quartet — dedicated to children lost in the Syrian war — as a deeply affecting work, calling it a memorable piece both for its compositional skill and its emotional weight.</p>
+<a data-fa="ادامه مطلب" href="https://musicwebinternational.com/2023/12/sirventes-chamber-music-new-focus/" rel="noopener" target="_blank">Read More</a>
+</div>
+<div class="press-item">
+<div class="src" data-fa="&lt;bdi&gt;Church Times&lt;/bdi&gt; · نوامبر ۲۰۲۳">Church Times · November 2023</div>
+<p data-fa="&lt;bdi&gt;Roderic Dunnett&lt;/bdi&gt; در جشنوارهٔ بین‌المللی آواز آکسفورد اجرای &lt;em&gt;&lt;bdi&gt;The Phoenix&lt;/bdi&gt;&lt;/em&gt; را برجسته کرد و نوشت که این اثر شعر فارسی را در جهانی صوتیِ آشکارا ایرانی — با &lt;bdi&gt;shurangiz&lt;/bdi&gt; در کنار ویولن‌سل — می‌نشاند و تأثیری فراموش‌نشدنی می‌آفریند.">Roderic Dunnett singled out <em>The Phoenix</em> at the Oxford International Song Festival, noting how the piece set Persian poetry within a distinctly Persian sound world — shurangiz alongside cello — for a haunting effect.</p>
+<a data-fa="ادامه مطلب" href="https://www.churchtimes.co.uk/articles/2023/10-november/books-arts/music/music-review-oxford-international-song-festival-the-phoenix" rel="noopener" target="_blank">Read More</a>
+</div>
+<div class="press-item">
+<div class="src" data-fa="&lt;bdi&gt;Opera Today&lt;/bdi&gt; · اکتبر ۲۰۲۳">Opera Today · October 2023</div>
+<p data-fa="&lt;bdi&gt;Claire Seymour&lt;/bdi&gt; در پیش‌نگاهی بر &lt;em&gt;&lt;bdi&gt;The Phoenix&lt;/bdi&gt;&lt;/em&gt; — چرخه‌ای آوازی با الهام از &lt;em&gt;&lt;bdi&gt;An die ferne Geliebte&lt;/bdi&gt;&lt;/em&gt; اثر بتهوون، بر شعرهای حافظ، مولانا و سعدی — به آمیزش سنت‌های کلاسیک اروپایی و ایرانی و بداهه‌نوازی بر سازهای سنتی ایرانی اشاره کرد.">Claire Seymour previewed <em>The Phoenix</em>, a song cycle inspired by Beethoven's <em>An die ferne Geliebte</em> setting Hafez, Rumi, and Saadi, noting its blend of European and Iranian classical traditions with improvisation on traditional Persian instruments.</p>
+<a data-fa="ادامه مطلب" href="https://operatoday.com/2023/10/the-glass-eye-hugh-cutting-sings-a-new-song-cycle-by-alex-ho-at-the-oxford-international-song-festival/" rel="noopener" target="_blank">Read More</a>
+</div>
+<div class="press-item">
+<div class="src" data-fa="&lt;bdi&gt;I Care If You Listen&lt;/bdi&gt; · آوریل ۲۰۲۳">I Care If You Listen · April 2023</div>
+<p data-fa="&lt;bdi&gt;Sofia Rocha&lt;/bdi&gt; قطعهٔ &lt;em&gt;&lt;bdi&gt;And the Moses Drowned&lt;/bdi&gt;&lt;/em&gt; را به‌عنوان قطعهٔ آغازین آلبوم &lt;bdi&gt;IFCA&lt;/bdi&gt; برجسته کرد و گذار آن را از آکوردهای آغازینِ سوگوار به اوجی جست‌وجوگر و پرتحرک از نظر ریتمیک ستود.">Sofia Rocha highlighted <em>And the Moses Drowned</em> as the opening track of the IFCA album, praising its shift from grief-stricken opening chords into a searching, rhythmically vigorous climax.</p>
+<a data-fa="ادامه مطلب" href="https://icareifyoulisten.com/2023/04/new-album-iranian-female-composers-association-brings-light-distinguished-middle-eastern-voices/" rel="noopener" target="_blank">Read More</a>
+</div>
+</div>
+</div>
 </section>
-
 <section id="contact" style="border-bottom:none;">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Contact</h2>
-    </div>
-
-    <div class="contact-grid">
-      <div class="contact-info">
-        <p>For commissions, performances, interviews, or collaboration enquiries, reach out directly — Mahdis replies personally to every message.</p>
-
-        <div class="contact-detail">
-          <div class="lbl">Email</div>
-          <a href="mailto:info@mahdisgolzarkashani.com" id="contactEmail">info@mahdisgolzarkashani.com</a>
-        </div>
-        <div class="contact-detail">
-          <div class="lbl">Based in</div>
-          <span>London, United Kingdom</span>
-        </div>
-
-        <div class="social-row" id="socialRow">
-          <a href="https://www.instagram.com/mahdis.golzarkashani" target="_blank" rel="noopener" aria-label="Instagram" data-network="Instagram">
-            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.06 1.97.24 2.43.42.61.24 1.05.52 1.5.97.46.46.74.9.97 1.5.18.46.36 1.26.42 2.43.06 1.25.07 1.65.07 4.85s0 3.6-.07 4.85c-.06 1.17-.24 1.97-.42 2.43-.24.61-.52 1.05-.97 1.5-.46.46-.9.74-1.5.97-.46.18-1.26.36-2.43.42-1.25.06-1.65.07-4.85.07s-3.6 0-4.85-.07c-1.17-.06-1.97-.24-2.43-.42-.61-.24-1.05-.52-1.5-.97-.46-.46-.74-.9-.97-1.5-.18-.46-.36-1.26-.42-2.43C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.85c.06-1.17.24-1.97.42-2.43.24-.61.52-1.05.97-1.5.46-.46.9-.74 1.5-.97.46-.18 1.26-.36 2.43-.42C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.52 0-4.76.07-.95.05-1.47.2-1.81.34-.46.18-.78.39-1.13.73-.34.35-.55.67-.73 1.13-.14.34-.29.86-.34 1.8-.06 1.25-.07 1.62-.07 4.77s0 3.52.07 4.77c.05.95.2 1.47.34 1.8.18.46.39.78.73 1.13.35.34.67.55 1.13.73.34.14.86.29 1.8.34 1.25.06 1.62.07 4.77.07s3.52 0 4.77-.07c.95-.05 1.47-.2 1.8-.34.46-.18.78-.39 1.13-.73.34-.35.55-.67.73-1.13.14-.34.29-.86.34-1.8.06-1.25.07-1.62.07-4.77s0-3.52-.07-4.77c-.05-.95-.2-1.47-.34-1.8a3.03 3.03 0 0 0-.73-1.13 3.03 3.03 0 0 0-1.13-.73c-.34-.14-.86-.29-1.8-.34-1.25-.06-1.62-.07-4.77-.07zm0 3.07a4.93 4.93 0 1 1 0 9.87 4.93 4.93 0 0 1 0-9.87zm0 1.8a3.13 3.13 0 1 0 0 6.27 3.13 3.13 0 0 0 0-6.27zm6.27-1.97a1.18 1.18 0 1 1-2.36 0 1.18 1.18 0 0 1 2.36 0z"/></svg>
-          </a>
-          <a href="https://www.youtube.com/@mahdisgolzarkashani9485" target="_blank" rel="noopener" aria-label="YouTube" data-network="YouTube">
-            <svg viewBox="0 0 24 24"><path d="M21.8 7.6s-.2-1.43-.82-2.05c-.78-.82-1.66-.82-2.06-.87C16.07 4.5 12 4.5 12 4.5h-.01s-4.06 0-6.92.18c-.4.05-1.27.05-2.06.87C2.4 6.17 2.2 7.6 2.2 7.6S2 9.27 2 10.95v1.55c0 1.68.2 3.35.2 3.35s.2 1.43.82 2.05c.78.82 1.82.8 2.28.88 1.65.16 7-.21 7-.21s4.07-.01 6.92-.19c.4-.05 1.27-.05 2.06-.87.62-.62.82-2.05.82-2.05s.2-1.67.2-3.35v-1.55c0-1.68-.2-3.35-.2-3.35zM9.95 14.6v-5.6l5.4 2.8z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/mahdis-golzar-kashani-b0562586/" target="_blank" rel="noopener" aria-label="LinkedIn" data-network="LinkedIn">
-            <svg viewBox="0 0 24 24"><path d="M4.98 3.5C3.34 3.5 2 4.84 2 6.48c0 1.63 1.34 2.97 2.98 2.97 1.64 0 2.98-1.34 2.98-2.97 0-1.64-1.34-2.98-2.98-2.98zM2.4 21.5h5.16V9.16H2.4V21.5zM9.85 9.16v12.34h5.15v-6.46c0-1.7.32-3.36 2.44-3.36 2.09 0 2.12 1.95 2.12 3.47v6.35H24v-6.99c0-4.46-.96-7.9-6.18-7.9-2.51 0-4.19 1.38-4.88 2.69h-.07V9.16H9.85z"/></svg>
-          </a>
-          <a href="https://www.facebook.com/mahdis.kashani" target="_blank" rel="noopener" aria-label="Facebook" data-network="Facebook">
-            <svg viewBox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
-        <div class="field">
-          <label for="cf-name">Name</label>
-          <input type="text" id="cf-name" name="name" required>
-        </div>
-        <div class="field">
-          <label for="cf-email">Email</label>
-          <input type="email" id="cf-email" name="email" required>
-        </div>
-        <div class="field">
-          <label for="cf-message">Message</label>
-          <textarea id="cf-message" name="message" required></textarea>
-        </div>
-        <button type="submit" class="btn solid" style="align-self:flex-start;">Send Message</button>
-        <div class="form-status" id="formStatus"></div>
-      </form>
-    </div>
-  </div>
+<div class="wrap">
+<div class="section-head">
+<h2 data-fa="تماس">Contact</h2>
+</div>
+<div class="contact-grid">
+<div class="contact-info">
+<div class="contact-detail">
+<div class="lbl" data-fa="ایمیل">Email</div>
+<a href="mailto:info@mahdisgolzarkashani.com" id="contactEmail">info@mahdisgolzarkashani.com</a>
+</div>
+<div class="contact-detail">
+<div class="lbl" data-fa="محل اقامت">Based in</div>
+<span data-fa="لندن، بریتانیا">London, United Kingdom</span>
+</div>
+<div class="social-row" id="socialRow">
+<a aria-label="Instagram" data-network="Instagram" href="https://www.instagram.com/mahdis.golzarkashani" rel="noopener" target="_blank">
+<svg viewbox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.06 1.97.24 2.43.42.61.24 1.05.52 1.5.97.46.46.74.9.97 1.5.18.46.36 1.26.42 2.43.06 1.25.07 1.65.07 4.85s0 3.6-.07 4.85c-.06 1.17-.24 1.97-.42 2.43-.24.61-.52 1.05-.97 1.5-.46.46-.9.74-1.5.97-.46.18-1.26.36-2.43.42-1.25.06-1.65.07-4.85.07s-3.6 0-4.85-.07c-1.17-.06-1.97-.24-2.43-.42-.61-.24-1.05-.52-1.5-.97-.46-.46-.74-.9-.97-1.5-.18-.46-.36-1.26-.42-2.43C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.85c.06-1.17.24-1.97.42-2.43.24-.61.52-1.05.97-1.5.46-.46.9-.74 1.5-.97.46-.18 1.26-.36 2.43-.42C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.52 0-4.76.07-.95.05-1.47.2-1.81.34-.46.18-.78.39-1.13.73-.34.35-.55.67-.73 1.13-.14.34-.29.86-.34 1.8-.06 1.25-.07 1.62-.07 4.77s0 3.52.07 4.77c.05.95.2 1.47.34 1.8.18.46.39.78.73 1.13.35.34.67.55 1.13.73.34.14.86.29 1.8.34 1.25.06 1.62.07 4.77.07s3.52 0 4.77-.07c.95-.05 1.47-.2 1.8-.34.46-.18.78-.39 1.13-.73.34-.35.55-.67.73-1.13.14-.34.29-.86.34-1.8.06-1.25.07-1.62.07-4.77s0-3.52-.07-4.77c-.05-.95-.2-1.47-.34-1.8a3.03 3.03 0 0 0-.73-1.13 3.03 3.03 0 0 0-1.13-.73c-.34-.14-.86-.29-1.8-.34-1.25-.06-1.62-.07-4.77-.07zm0 3.07a4.93 4.93 0 1 1 0 9.87 4.93 4.93 0 0 1 0-9.87zm0 1.8a3.13 3.13 0 1 0 0 6.27 3.13 3.13 0 0 0 0-6.27zm6.27-1.97a1.18 1.18 0 1 1-2.36 0 1.18 1.18 0 0 1 2.36 0z"></path></svg>
+</a>
+<a aria-label="YouTube" data-network="YouTube" href="https://www.youtube.com/@mahdisgolzarkashani9485" rel="noopener" target="_blank">
+<svg viewbox="0 0 24 24"><path d="M21.8 7.6s-.2-1.43-.82-2.05c-.78-.82-1.66-.82-2.06-.87C16.07 4.5 12 4.5 12 4.5h-.01s-4.06 0-6.92.18c-.4.05-1.27.05-2.06.87C2.4 6.17 2.2 7.6 2.2 7.6S2 9.27 2 10.95v1.55c0 1.68.2 3.35.2 3.35s.2 1.43.82 2.05c.78.82 1.82.8 2.28.88 1.65.16 7-.21 7-.21s4.07-.01 6.92-.19c.4-.05 1.27-.05 2.06-.87.62-.62.82-2.05.82-2.05s.2-1.67.2-3.35v-1.55c0-1.68-.2-3.35-.2-3.35zM9.95 14.6v-5.6l5.4 2.8z"></path></svg>
+</a>
+<a aria-label="LinkedIn" data-network="LinkedIn" href="https://www.linkedin.com/in/mahdis-golzar-kashani-b0562586/" rel="noopener" target="_blank">
+<svg viewbox="0 0 24 24"><path d="M4.98 3.5C3.34 3.5 2 4.84 2 6.48c0 1.63 1.34 2.97 2.98 2.97 1.64 0 2.98-1.34 2.98-2.97 0-1.64-1.34-2.98-2.98-2.98zM2.4 21.5h5.16V9.16H2.4V21.5zM9.85 9.16v12.34h5.15v-6.46c0-1.7.32-3.36 2.44-3.36 2.09 0 2.12 1.95 2.12 3.47v6.35H24v-6.99c0-4.46-.96-7.9-6.18-7.9-2.51 0-4.19 1.38-4.88 2.69h-.07V9.16H9.85z"></path></svg>
+</a>
+<a aria-label="Facebook" data-network="Facebook" href="https://www.facebook.com/mahdis.kashani" rel="noopener" target="_blank">
+<svg viewbox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"></path></svg>
+</a>
+</div>
+</div>
+<form action="https://formspree.io/f/mrpqwkpk" class="contact-form" id="contactForm" method="POST">
+<div class="field">
+<label data-fa="نام" for="cf-name">Name</label>
+<input dir="auto" id="cf-name" name="name" required="" type="text"/>
+</div>
+<div class="field">
+<label data-fa="ایمیل" for="cf-email">Email</label>
+<input dir="auto" id="cf-email" name="email" required="" type="email"/>
+</div>
+<div class="field">
+<label data-fa="پیام" for="cf-message">Message</label>
+<textarea dir="auto" id="cf-message" name="message" required=""></textarea>
+</div>
+<button class="btn solid" data-fa="ارسال پیام" style="align-self:flex-start;" type="submit">Send Message</button>
+<div class="form-status" id="formStatus"></div>
+</form>
+</div>
+</div>
 </section>
-
 <footer>
-  <div class="wrap">
-    <div class="copy">© 2026 Mahdis Golzar Kashani · All Rights Reserved</div>
-    <a href="#" class="admin-link" id="adminTrigger">⚙ Site Manager</a>
-  </div>
+<div class="wrap">
+<div class="copy" data-fa="© ۲۰۲۶ مهدیس گلزار کاشانی · تمامی حقوق محفوظ است">© 2026 Mahdis Golzar Kashani · All Rights Reserved</div>
+</div>
 </footer>
-
-<!-- ===== Admin Login Overlay ===== -->
-<div class="admin-overlay" id="adminLoginOverlay">
-  <div class="admin-box">
-    <h3>Admin Login</h3>
-    <input type="password" id="adminPasswordInput" placeholder="Password">
-    <div class="err" id="adminLoginErr">Incorrect password.</div>
-    <div style="display:flex;gap:10px;">
-      <button class="btn solid" onclick="tryAdminLogin()" style="border:none;cursor:pointer;">Enter</button>
-      <button class="btn" onclick="closeAdminLogin()" style="cursor:pointer;">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<!-- ===== Admin Panel ===== -->
-<div class="admin-panel" id="adminPanel">
-  <div class="admin-panel-inner">
-    <h2>⚙ Site Manager <button onclick="closeAdminPanel()">×</button></h2>
-
-    <div class="admin-tabs">
-      <button class="admin-tab-btn active" data-tab="bio" onclick="switchAdminTab('bio')">Biography</button>
-      <button class="admin-tab-btn" data-tab="events" onclick="switchAdminTab('events')">Events</button>
-      <button class="admin-tab-btn" data-tab="albums" onclick="switchAdminTab('albums')">Albums</button>
-      <button class="admin-tab-btn" data-tab="images" onclick="switchAdminTab('images')">Images</button>
-      <button class="admin-tab-btn" data-tab="contact" onclick="switchAdminTab('contact')">Contact</button>
-      <button class="admin-tab-btn" data-tab="settings" onclick="switchAdminTab('settings')">Settings</button>
-    </div>
-
-    <!-- Biography Tab -->
-    <div class="admin-tab-content active" id="tab-bio">
-      <div class="admin-help">Edit your biography text below. Each paragraph should be on its own line. Click <b>Save</b> when done — changes apply immediately and are remembered on this device.</div>
-      <label>Biography Text (one paragraph per line)</label>
-      <textarea id="bioEditTextarea" style="min-height:220px;"></textarea>
-      <br>
-      <button class="admin-save-btn" onclick="saveBio()">💾 Save Biography</button>
-      <span class="admin-save-msg" id="bioSaveMsg"></span>
-    </div>
-
-    <!-- Events Tab -->
-    <div class="admin-tab-content" id="tab-events">
-      <div class="admin-help">Add a new concert or performance. New events are <b>added on top</b> of the existing list, which still loads from the page itself. This panel is a quick way to draft entries — for permanent changes, edit <code>index.html</code> directly in GitHub and commit.</div>
-      <label>Date</label>
-      <input type="text" id="evDate" placeholder="e.g. Sep 2026">
-      <label>Title / Ensemble</label>
-      <input type="text" id="evTitle" placeholder="e.g. Hoolan Ensemble">
-      <label>Piece</label>
-      <input type="text" id="evPiece" placeholder="e.g. New Work Premiere">
-      <label>Venue</label>
-      <input type="text" id="evVenue" placeholder="e.g. Wigmore Hall, London">
-      <button class="admin-save-btn" onclick="addEvent()">+ Add Event</button>
-      <span class="admin-save-msg" id="eventSaveMsg"></span>
-      <div style="margin-top:30px;">
-        <div class="admin-help">Current dynamic events (added this session):</div>
-        <div id="dynamicEventsList"></div>
-      </div>
-    </div>
-
-    <!-- Albums Tab -->
-    <div class="admin-tab-content" id="tab-albums">
-      <div class="admin-help">Add a new release to the Discography grid.</div>
-      <label>Title</label>
-      <input type="text" id="alTitle" placeholder="Album title">
-      <label>Role / Credit</label>
-      <input type="text" id="alRole" placeholder="e.g. Composer — Track Name">
-      <label>Label · Year</label>
-      <input type="text" id="alLabel" placeholder="e.g. New Focus Recordings · 2026">
-      <label>Cover Image URL</label>
-      <input type="text" id="alCover" placeholder="disc_newalbum.jpg">
-      <label>Listen Link</label>
-      <input type="text" id="alLink" placeholder="https://...">
-      <button class="admin-save-btn" onclick="addAlbum()">+ Add Album</button>
-      <span class="admin-save-msg" id="albumSaveMsg"></span>
-      <div style="margin-top:30px;">
-        <div class="admin-help">Dynamic albums (added this session):</div>
-        <div id="dynamicAlbumsList"></div>
-      </div>
-    </div>
-
-    <!-- Images Tab -->
-    <div class="admin-tab-content" id="tab-images">
-      <div class="admin-help">
-        📋 <b>How to update an image:</b><br>
-        1. Click any image below and choose a new file<br>
-        2. You'll see an instant preview<br>
-        3. Click the "Download for GitHub" button<br>
-        4. The file downloads → go to the main page of your GitHub repository (where index.html lives) and find the file with the same name<br>
-        5. Click the file → pencil icon (Edit) → Upload file → give it this same file → Commit
-      </div>
-      <div id="imageManageList"></div>
-    </div>
-
-    <!-- Contact Tab -->
-    <div class="admin-tab-content" id="tab-contact">
-      <label>Email</label>
-      <input type="text" id="setEmail" value="info@mahdisgolzarkashani.com">
-      <label>Instagram URL</label>
-      <input type="text" id="setInstagram" value="https://www.instagram.com/mahdis.golzarkashani">
-      <label>YouTube URL</label>
-      <input type="text" id="setYoutube" value="https://www.youtube.com/@mahdisgolzarkashani9485">
-      <label>LinkedIn URL</label>
-      <input type="text" id="setLinkedin" value="https://www.linkedin.com/in/mahdis-golzar-kashani-b0562586/">
-      <label>Facebook URL</label>
-      <input type="text" id="setFacebook" value="https://www.facebook.com/mahdis.kashani">
-      <button class="admin-save-btn" onclick="saveContactInfo()">💾 Save Contact Info</button>
-      <span class="admin-save-msg" id="contactSaveMsg"></span>
-    </div>
-
-    <!-- Settings Tab -->
-    <div class="admin-tab-content" id="tab-settings">
-      <label>Site Title</label>
-      <input type="text" id="setSiteTitle" value="Mahdis Golzar Kashani">
-      <label>Hero Subtitle</label>
-      <input type="text" id="setHeroSubtitle" value="Composer · Pianist · London">
-      <button class="admin-save-btn" onclick="saveSettings()">💾 Save Settings</button>
-      <span class="admin-save-msg" id="settingsSaveMsg"></span>
-
-      <div class="about-divider" style="margin-top:40px;"><div class="line"></div><span>Password</span><div class="line"></div></div>
-      <label>New Password</label>
-      <input type="password" id="newPassword">
-      <label>Confirm Password</label>
-      <input type="password" id="confirmPassword">
-      <button class="admin-save-btn" onclick="changePassword()">🔑 Change Password</button>
-      <span class="admin-save-msg" id="passwordSaveMsg"></span>
-
-      <div class="about-divider" style="margin-top:40px;"><div class="line"></div><span>Export / Backup</span><div class="line"></div></div>
-      <div class="admin-help">Download everything saved on this device as a JSON backup.</div>
-      <button class="admin-save-btn" onclick="exportData()">📥 Export Data (JSON)</button>
-      <button class="admin-save-btn" style="background:transparent;color:var(--rose);border:1px solid var(--rose);margin-left:10px;" onclick="resetAllData()">🗑 Reset All Dynamic Data</button>
-    </div>
-
-  </div>
-</div>
-
 <script>
+/* ============ Language: English (default) / Persian ============ */
+const metaDesc = document.querySelector('meta[name="description"]');
+const UI = {
+  en:{
+    pageTitle: document.title,
+    pageDesc: metaDesc ? metaDesc.getAttribute('content') : '',
+    langBtn:'FA', langLabel:'Switch language to Persian',
+    showMore:'Show Earlier Performances', showLess:'Show Fewer Performances',
+    sending:'Sending…', sent:'✓ Message sent! Thank you.',
+    error:'Something went wrong. Please email directly instead.',
+    notConfigured:'Formspree endpoint not yet configured — see setup notes.'
+  },
+  fa:{
+    pageTitle:'مهدیس گلزار کاشانی — آهنگساز و پیانیست',
+    pageDesc:'مهدیس گلزار کاشانی آهنگساز و پیانیست ایرانی مقیم لندن است. آثار او از شعر و متون کلاسیک فارسی و هنرهای تجسمی سنتی ایران الهام می‌گیرند و با زبان و تکنیک موسیقی کلاسیک معاصر غرب درآمیخته‌اند.',
+    langBtn:'EN', langLabel:'Switch language to English',
+    showMore:'نمایش اجراهای پیشین', showLess:'نمایش اجراهای کمتر',
+    sending:'در حال ارسال…', sent:'✓ پیام ارسال شد. سپاسگزارم.',
+    error:'مشکلی پیش آمد. لطفاً مستقیماً ایمیل بزنید.',
+    notConfigured:'Formspree endpoint not yet configured — see setup notes.'
+  }
+};
+let currentLang = 'en';
+const translatable = Array.from(document.querySelectorAll('[data-fa]'));
+translatable.forEach(el => { el.dataset.en = el.innerHTML; });
+const langBtn = document.getElementById('langBtn');
+
+function setLang(lang, remember){
+  currentLang = lang;
+  const root = document.documentElement;
+  root.lang = lang;
+  root.dir = lang === 'fa' ? 'rtl' : 'ltr';
+  translatable.forEach(el => {
+    el.innerHTML = lang === 'fa' ? el.getAttribute('data-fa') : el.dataset.en;
+  });
+  const ui = UI[lang];
+  document.title = ui.pageTitle;
+  if(metaDesc) metaDesc.setAttribute('content', ui.pageDesc);
+  langBtn.textContent = ui.langBtn;
+  langBtn.setAttribute('aria-label', ui.langLabel);
+  refreshTimelineBtn();
+  formStatus.textContent = '';
+  if(remember){ try{ localStorage.setItem('mgk_lang', lang); }catch(e){} }
+}
+langBtn.addEventListener('click', () => setLang(currentLang === 'fa' ? 'en' : 'fa', true));
+
 /* ============ Nav toggle ============ */
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
-navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+navToggle.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  navToggle.setAttribute('aria-expanded', 'false');
+}));
 
 /* ============ Timeline show more ============ */
 let timelineExpanded = false;
+function refreshTimelineBtn(){
+  document.getElementById('showMoreBtn').textContent = timelineExpanded ? UI[currentLang].showLess : UI[currentLang].showMore;
+}
 function toggleTimeline(){
   timelineExpanded = !timelineExpanded;
   document.querySelectorAll('#timelineList .t-row.collapsed').forEach(row => {
     row.style.display = timelineExpanded ? 'grid' : 'none';
   });
-  document.getElementById('showMoreBtn').textContent = timelineExpanded ? 'Show Fewer Performances' : 'Show Earlier Performances';
+  refreshTimelineBtn();
 }
 
 /* ============ Composition accordion ============ */
@@ -1984,12 +1736,13 @@ const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 contactForm.addEventListener('submit', async (e) => {
   e.preventDefault();
+  const ui = UI[currentLang];
   const action = contactForm.getAttribute('action');
   if(action.includes('YOUR_FORMSPREE_ID')){
-    formStatus.textContent = 'Formspree endpoint not yet configured — see setup notes.';
+    formStatus.textContent = ui.notConfigured;
     return;
   }
-  formStatus.textContent = 'Sending…';
+  formStatus.textContent = ui.sending;
   try{
     const res = await fetch(action, {
       method:'POST',
@@ -1997,385 +1750,22 @@ contactForm.addEventListener('submit', async (e) => {
       headers:{'Accept':'application/json'}
     });
     if(res.ok){
-      formStatus.textContent = '✓ Message sent! Thank you.';
+      formStatus.textContent = ui.sent;
       contactForm.reset();
     } else {
-      formStatus.textContent = 'Something went wrong. Please email directly instead.';
+      formStatus.textContent = ui.error;
     }
   } catch(err){
-    formStatus.textContent = 'Something went wrong. Please email directly instead.';
+    formStatus.textContent = ui.error;
   }
 });
 
-/* ============ Storage helpers ============ */
-const STORE_KEY = 'mahdis_site_data_v1';
-function loadStore(){
-  try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
-  catch(e){ return {}; }
-}
-function saveStore(data){
-  localStorage.setItem(STORE_KEY, JSON.stringify(data));
-}
+/* ============ Housekeeping ============ */
+/* Clear any leftovers the old editing panel stored in this browser. */
+try{ ['mahdis_site_data_v1','mahdis_admin_pw'].forEach(k => localStorage.removeItem(k)); }catch(e){}
 
-/* ============ Admin: login ============ */
-const ADMIN_PW_KEY = 'mahdis_admin_pw';
-function getAdminPassword(){
-  return localStorage.getItem(ADMIN_PW_KEY) || 'mahdis2026';
-}
-
-document.getElementById('adminTrigger').addEventListener('click', (e) => {
-  e.preventDefault();
-  document.getElementById('adminLoginOverlay').classList.add('show');
-  document.getElementById('adminPasswordInput').focus();
-});
-
-function closeAdminLogin(){
-  document.getElementById('adminLoginOverlay').classList.remove('show');
-  document.getElementById('adminPasswordInput').value = '';
-  document.getElementById('adminLoginErr').style.display = 'none';
-}
-
-function tryAdminLogin(){
-  const val = document.getElementById('adminPasswordInput').value;
-  if(val === getAdminPassword()){
-    closeAdminLogin();
-    openAdminPanel();
-  } else {
-    document.getElementById('adminLoginErr').style.display = 'block';
-  }
-}
-document.getElementById('adminPasswordInput').addEventListener('keydown', (e) => {
-  if(e.key === 'Enter') tryAdminLogin();
-});
-
-function openAdminPanel(){
-  document.getElementById('adminPanel').classList.add('show');
-  loadBioIntoEditor();
-  renderDynamicEvents();
-  renderDynamicAlbums();
-  renderImageManager();
-  loadContactSettings();
-  document.body.style.overflow = 'hidden';
-}
-function closeAdminPanel(){
-  document.getElementById('adminPanel').classList.remove('show');
-  document.body.style.overflow = '';
-}
-
-function switchAdminTab(tab){
-  document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.toggle('active', c.id === 'tab-' + tab));
-}
-
-/* ============ Admin: Biography ============ */
-function loadBioIntoEditor(){
-  const store = loadStore();
-  const ta = document.getElementById('bioEditTextarea');
-  if(store.bioParagraphs){
-    ta.value = store.bioParagraphs.join('\n\n');
-  } else {
-    const paras = Array.from(document.querySelectorAll('#bioText p')).map(p => p.textContent.trim());
-    ta.value = paras.join('\n\n');
-  }
-}
-function saveBio(){
-  const ta = document.getElementById('bioEditTextarea');
-  const paragraphs = ta.value.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
-  const store = loadStore();
-  store.bioParagraphs = paragraphs;
-  saveStore(store);
-  applyBio(paragraphs);
-  const msg = document.getElementById('bioSaveMsg');
-  msg.textContent = '✓ Saved!';
-  setTimeout(() => msg.textContent = '', 2500);
-}
-function applyBio(paragraphs){
-  const container = document.getElementById('bioText');
-  container.innerHTML = paragraphs.map(p => `<p>${p}</p>`).join('');
-}
-/* Apply saved bio on load */
-(function initBio(){
-  const store = loadStore();
-  if(store.bioParagraphs && store.bioParagraphs.length){
-    applyBio(store.bioParagraphs);
-  }
-})();
-
-/* ============ Admin: Events ============ */
-function renderDynamicEvents(){
-  const store = loadStore();
-  const events = store.events || [];
-  const wrap = document.getElementById('dynamicEventsList');
-  wrap.innerHTML = events.map((ev, i) => `
-    <div class="admin-item-card">
-      <button class="del-btn" onclick="deleteEvent(${i})">🗑 Remove</button>
-      <strong>${ev.date}</strong> — ${ev.title}<br>
-      <span style="color:var(--muted);font-size:13px;">${ev.piece || ''}</span><br>
-      <span style="color:var(--muted-2);font-size:12px;">${ev.venue || ''}</span>
-    </div>
-  `).join('') || '<div style="color:var(--muted-2);font-size:13px;">No dynamic events added yet.</div>';
-}
-function addEvent(){
-  const date = document.getElementById('evDate').value.trim();
-  const title = document.getElementById('evTitle').value.trim();
-  const piece = document.getElementById('evPiece').value.trim();
-  const venue = document.getElementById('evVenue').value.trim();
-  if(!date || !title){
-    document.getElementById('eventSaveMsg').textContent = 'Date and Title are required.';
-    return;
-  }
-  const store = loadStore();
-  store.events = store.events || [];
-  store.events.unshift({date, title, piece, venue});
-  saveStore(store);
-  renderDynamicEvents();
-  renderFrontendEvents();
-  ['evDate','evTitle','evPiece','evVenue'].forEach(id => document.getElementById(id).value = '');
-  const msg = document.getElementById('eventSaveMsg');
-  msg.textContent = '✓ Added!';
-  setTimeout(() => msg.textContent = '', 2000);
-}
-function deleteEvent(i){
-  const store = loadStore();
-  store.events.splice(i, 1);
-  saveStore(store);
-  renderDynamicEvents();
-  renderFrontendEvents();
-}
-function renderFrontendEvents(){
-  const store = loadStore();
-  const events = store.events || [];
-  let dynWrap = document.getElementById('dynamicEventsFrontend');
-  if(!dynWrap){
-    dynWrap = document.createElement('div');
-    dynWrap.id = 'dynamicEventsFrontend';
-    document.getElementById('timelineList').prepend(dynWrap);
-  }
-  dynWrap.innerHTML = events.map(ev => `
-    <div class="t-row">
-      <div class="t-date">${ev.date}</div>
-      <div class="t-body">
-        <h4>${ev.title}</h4>
-        ${ev.piece ? `<div class="piece">${ev.piece}</div>` : ''}
-        ${ev.venue ? `<div class="venue">${ev.venue}</div>` : ''}
-      </div>
-    </div>
-  `).join('');
-}
-renderFrontendEvents();
-
-/* ============ Admin: Albums ============ */
-function renderDynamicAlbums(){
-  const store = loadStore();
-  const albums = store.albums || [];
-  const wrap = document.getElementById('dynamicAlbumsList');
-  wrap.innerHTML = albums.map((al, i) => `
-    <div class="admin-item-card">
-      <button class="del-btn" onclick="deleteAlbum(${i})">🗑 Remove</button>
-      <strong>${al.title}</strong><br>
-      <span style="color:var(--muted);font-size:13px;">${al.role}</span><br>
-      <span style="color:var(--muted-2);font-size:12px;">${al.label}</span>
-    </div>
-  `).join('') || '<div style="color:var(--muted-2);font-size:13px;">No dynamic albums added yet.</div>';
-}
-function addAlbum(){
-  const title = document.getElementById('alTitle').value.trim();
-  const role = document.getElementById('alRole').value.trim();
-  const label = document.getElementById('alLabel').value.trim();
-  const cover = document.getElementById('alCover').value.trim();
-  const link = document.getElementById('alLink').value.trim();
-  if(!title){
-    document.getElementById('albumSaveMsg').textContent = 'Title is required.';
-    return;
-  }
-  const store = loadStore();
-  store.albums = store.albums || [];
-  store.albums.push({title, role, label, cover, link});
-  saveStore(store);
-  renderDynamicAlbums();
-  renderFrontendAlbums();
-  ['alTitle','alRole','alLabel','alCover','alLink'].forEach(id => document.getElementById(id).value = '');
-  const msg = document.getElementById('albumSaveMsg');
-  msg.textContent = '✓ Added!';
-  setTimeout(() => msg.textContent = '', 2000);
-}
-function deleteAlbum(i){
-  const store = loadStore();
-  store.albums.splice(i, 1);
-  saveStore(store);
-  renderDynamicAlbums();
-  renderFrontendAlbums();
-}
-function renderFrontendAlbums(){
-  const store = loadStore();
-  const albums = store.albums || [];
-  let dynWrap = document.getElementById('dynamicAlbumsFrontend');
-  if(!dynWrap){
-    dynWrap = document.createElement('div');
-    dynWrap.id = 'dynamicAlbumsFrontend';
-    dynWrap.style.cssText = 'display:contents;';
-    document.getElementById('discGrid').appendChild(dynWrap);
-  }
-  dynWrap.innerHTML = albums.map(al => `
-    <div class="disc-card">
-      <div class="disc-cover"><img src="${al.cover || 'hero.jpg'}" alt="${al.title}"></div>
-      <h4>${al.title}</h4>
-      <div class="role">${al.role || ''}</div>
-      <div class="label">${al.label || ''}</div>
-      ${al.link ? `<a class="listen" href="${al.link}" target="_blank" rel="noopener">Listen</a>` : ''}
-    </div>
-  `).join('');
-}
-renderFrontendAlbums();
-
-/* ============ Admin: Images ============ */
-const MANAGED_IMAGES = [
-  {id:'hero', label:'Hero (homepage)', selector:'.hero-image img'},
-  {id:'about', label:'About (biography)', selector:'#aboutPhotoImg'},
-];
-function renderImageManager(){
-  const wrap = document.getElementById('imageManageList');
-  wrap.innerHTML = MANAGED_IMAGES.map(img => {
-    const el = document.querySelector(img.selector);
-    const src = el ? el.src : '';
-    return `
-    <div class="img-manage-row">
-      <img src="${src}" id="imgPreview_${img.id}">
-      <div class="info">${img.label}</div>
-      <button onclick="document.getElementById('imgInput_${img.id}').click()">🔄 Change</button>
-      <input type="file" id="imgInput_${img.id}" accept="image/*" style="display:none;" onchange="handleImageChange('${img.id}', '${img.selector}', this)">
-    </div>`;
-  }).join('');
-}
-function handleImageChange(id, selector, input){
-  const file = input.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = function(e){
-    const dataUrl = e.target.result;
-    document.querySelector(selector).src = dataUrl;
-    document.getElementById('imgPreview_' + id).src = dataUrl;
-    const a = document.createElement('a');
-    a.href = dataUrl;
-    a.download = file.name;
-    const wrap = document.getElementById('imgPreview_' + id).closest('.img-manage-row');
-    let dlBtn = wrap.querySelector('.dl-btn');
-    if(!dlBtn){
-      dlBtn = document.createElement('button');
-      dlBtn.className = 'dl-btn';
-      dlBtn.textContent = '💾 Download for GitHub';
-      wrap.appendChild(dlBtn);
-    }
-    dlBtn.onclick = () => a.click();
-  };
-  reader.readAsDataURL(file);
-}
-
-/* ============ Admin: Contact / Settings ============ */
-function loadContactSettings(){
-  const store = loadStore();
-  if(store.contact){
-    document.getElementById('setEmail').value = store.contact.email || 'info@mahdisgolzarkashani.com';
-    document.getElementById('setInstagram').value = store.contact.instagram || '';
-    document.getElementById('setYoutube').value = store.contact.youtube || '';
-    document.getElementById('setLinkedin').value = store.contact.linkedin || '';
-    document.getElementById('setFacebook').value = store.contact.facebook || '';
-  }
-  if(store.settings){
-    document.getElementById('setSiteTitle').value = store.settings.siteTitle || 'Mahdis Golzar Kashani';
-    document.getElementById('setHeroSubtitle').value = store.settings.heroSubtitle || 'Composer · Pianist · London';
-  }
-}
-function saveContactInfo(){
-  const store = loadStore();
-  store.contact = {
-    email: document.getElementById('setEmail').value.trim(),
-    instagram: document.getElementById('setInstagram').value.trim(),
-    youtube: document.getElementById('setYoutube').value.trim(),
-    linkedin: document.getElementById('setLinkedin').value.trim(),
-    facebook: document.getElementById('setFacebook').value.trim()
-  };
-  saveStore(store);
-  applyContactInfo();
-  const msg = document.getElementById('contactSaveMsg');
-  msg.textContent = '✓ Saved!';
-  setTimeout(() => msg.textContent = '', 2000);
-}
-function applyContactInfo(){
-  const store = loadStore();
-  if(!store.contact) return;
-  const c = store.contact;
-  if(c.email){
-    document.getElementById('contactEmail').textContent = c.email;
-    document.getElementById('contactEmail').href = 'mailto:' + c.email;
-  }
-  const map = {instagram:'Instagram', youtube:'YouTube', linkedin:'LinkedIn', facebook:'Facebook'};
-  ['socialRow','footerSocial'].forEach(rowId => {
-    const row = document.getElementById(rowId);
-    if(!row) return;
-    Array.from(row.querySelectorAll('a')).forEach(a => {
-      const text = a.dataset.network || a.textContent.trim();
-      for(const key in map){
-        if(map[key] === text && c[key]) a.href = c[key];
-      }
-    });
-  });
-}
-applyContactInfo();
-
-function saveSettings(){
-  const store = loadStore();
-  store.settings = {
-    siteTitle: document.getElementById('setSiteTitle').value.trim(),
-    heroSubtitle: document.getElementById('setHeroSubtitle').value.trim()
-  };
-  saveStore(store);
-  applySettings();
-  const msg = document.getElementById('settingsSaveMsg');
-  msg.textContent = '✓ Saved!';
-  setTimeout(() => msg.textContent = '', 2000);
-}
-function applySettings(){
-  const store = loadStore();
-  if(!store.settings) return;
-  if(store.settings.heroSubtitle){
-    document.querySelector('.hero-kicker').innerHTML = store.settings.heroSubtitle.split('·').map(s => s.trim()).join(' <span>·</span> ');
-  }
-}
-applySettings();
-
-function changePassword(){
-  const p1 = document.getElementById('newPassword').value;
-  const p2 = document.getElementById('confirmPassword').value;
-  const msg = document.getElementById('passwordSaveMsg');
-  if(!p1 || p1 !== p2){
-    msg.textContent = 'Passwords do not match.';
-    msg.style.color = 'var(--rose)';
-    return;
-  }
-  localStorage.setItem(ADMIN_PW_KEY, p1);
-  msg.style.color = 'var(--gold)';
-  msg.textContent = '✓ Password changed!';
-  document.getElementById('newPassword').value = '';
-  document.getElementById('confirmPassword').value = '';
-  setTimeout(() => msg.textContent = '', 2500);
-}
-
-function exportData(){
-  const store = loadStore();
-  const blob = new Blob([JSON.stringify(store, null, 2)], {type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'mahdis-site-backup.json';
-  a.click();
-}
-function resetAllData(){
-  if(confirm('This will erase all dynamically added events, albums, bio edits, and settings on this device. Continue?')){
-    localStorage.removeItem(STORE_KEY);
-    location.reload();
-  }
-}
+/* Remember the visitor's choice; first visit is always English. */
+try{ if(localStorage.getItem('mgk_lang') === 'fa') setLang('fa', false); }catch(e){}
 </script>
-
 </body>
 </html>
